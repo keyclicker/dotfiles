@@ -52,6 +52,9 @@ When I ask for an answer in HTML (a report, an explainer, a comparison):
 - Where `~/public/` is served, put it there instead of an inline
   preview (e.g. T3 Code's HTML render).
 
+Any page you make, asked for in HTML or not: if it has light and dark
+themes, it MUST have a manual switch, not only `prefers-color-scheme`.
+
 ## Dictation
 
 - I may dictate messages. Transcription may be incorrect.
