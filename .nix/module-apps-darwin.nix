@@ -53,6 +53,7 @@
       # To test:
       "moonlight"
       "cmux"
+      "macshot"
     ];
   };
 
