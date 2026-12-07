@@ -189,7 +189,6 @@ in
   fonts.packages = with pkgs; [
     # sans
     inter
-    ibm-plex # IBM Plex Sans + Serif + Mono
     source-sans # Source Sans 3
     jost
     geist-font # Geist + Geist Mono
@@ -201,6 +200,13 @@ in
 
     # mono
     jetbrains-mono
+    nerd-fonts.jetbrains-mono # same glyphs plus terminal/prompt icons
+
+    # Plex without the per-script families (Arabic, CJK, Thai, ...),
+    # Math, and the `* Var` duplicates of Sans/Serif/Mono
+    (ibm-plex.override {
+      families = [ "sans" "sans-condensed" "serif" "mono" ];
+    })
 
     # Fraunces, Roboto Flex, Google Sans, Noto Sans + Serif
     pinnedFonts
