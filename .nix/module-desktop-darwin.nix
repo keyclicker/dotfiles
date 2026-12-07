@@ -1,63 +1,8 @@
 # The mac desktop below the apps, what module-desktop-linux.nix is
 # on NixOS: the system-level knobs of the session. The session itself
 # (yabai, skhd, karabiner) is packages and casks plus dotfiles.
-{ lib, pkgs, ... }:
+{ ... }:
 
-let
-  # Families nixpkgs doesn't package on their own, straight from
-  # google/fonts at one commit. Not `google-fonts.override`: that
-  # downloads the whole repo (GBs, never in the binary cache), and
-  # its pin predates Google Sans.
-  googleFontsRev = "4662aa00aa3cbe69de11428b65ead922c2ab9683";
-
-  # `file` is upstream's name under ofl/; installed without the
-  # `[axes]` part, which store paths don't allow.
-  googleFontFiles = [
-    {
-      file = "fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf";
-      hash = "sha256-F3/2wPFOVVCjxiQkfNEYlhHU62XQALFJRMY9lnlYq7s=";
-    }
-    {
-      file = "fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf";
-      hash = "sha256-skRIxDcC+sTuhWeB1GGg37qNjllLbo4ZAjS3X+0sDgE=";
-    }
-    {
-      file = "robotoflex/RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf";
-      hash = "sha256-m1I/fYJZPfAQcXOEnruMgXRxod9LT7LDy/QM/YEMgoE=";
-    }
-    {
-      file = "googlesans/GoogleSans[GRAD,opsz,wght].ttf";
-      hash = "sha256-0Kh9g1qUS4tA0OgqVlG7WauXuTairu1ZRutX57KjqQo=";
-    }
-    {
-      file = "googlesans/GoogleSans-Italic[GRAD,opsz,wght].ttf";
-      hash = "sha256-tmYqvSExytGySHUBSafytkT4cevMmvf+TNETXNKQttE=";
-    }
-  ];
-
-  # "fraunces/Fraunces-Italic[...].ttf" -> "Fraunces-Italic.ttf"
-  fontName = file:
-    lib.head (lib.splitString "[" (baseNameOf file)) + ".ttf";
-
-  fetchGoogleFont = { file, hash }:
-    let
-      dir = dirOf file;
-      base = lib.strings.escapeURL (baseNameOf file);
-    in
-    pkgs.fetchurl {
-      name = fontName file;
-      url = "https://raw.githubusercontent.com/google/fonts/"
-        + "${googleFontsRev}/ofl/${dir}/${base}";
-      inherit hash;
-    };
-
-  googleFonts = pkgs.runCommand "google-fonts-picked" { } (
-    lib.concatMapStrings (font: ''
-      install -m 444 -D ${fetchGoogleFont font} \
-        $out/share/fonts/truetype/${fontName font.file}
-    '') googleFontFiles
-  );
-in
 {
   system.defaults.NSGlobalDomain = {
     # Move windows by holding Control+Command and dragging anywhere.
@@ -144,32 +89,6 @@ in
         }
       ];
   };
-
-  # ==========================================================
-  #                           Fonts
-  # ==========================================================
-
-  # Installed into /Library/Fonts/Nix Fonts.
-  fonts.packages = with pkgs; [
-    # sans
-    inter
-    noto-fonts # Noto Sans (+ the rest of Noto)
-    ibm-plex # IBM Plex Sans + Serif + Mono
-    source-sans # Source Sans 3
-    jost
-    geist-font # Geist + Geist Mono
-
-    # serif
-    source-serif # Source Serif 4
-    literata
-    eb-garamond
-
-    # mono
-    jetbrains-mono
-
-    # Fraunces, Roboto Flex, Google Sans
-    googleFonts
-  ];
 
   # Keep Touch ID available inside long-running tmux sessions.
   security.pam.services.sudo_local = {

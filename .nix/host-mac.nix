@@ -8,6 +8,7 @@
     ./module-workstation.nix
     ./profile-desktop.nix
     ./module-desktop-darwin.nix
+    ./module-fonts-darwin.nix
     ./module-ollama-desktop.nix
     ./module-apps-darwin.nix
   ];
