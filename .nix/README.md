@@ -44,8 +44,7 @@ a layer when it grows past ~5 files is a pure `git mv`.
 │                            # bluetooth, portals, fonts (configs are
 │                            # dotfiles, see home-dotfiles)
 ├── module-fonts-darwin.nix  # mac fonts: nixpkgs, trimmed overrides,
-│                            # single files from upstream at pinned
-│                            # commits
+│                            # font dirs from upstream repos
 ├── module-apps-darwin.nix   # GUI apps on the mac: homebrew casks, mac-only
 │                            # packages
 ├── module-apps-linux.nix    # GUI apps on the NixOS desktop: nixpkgs for

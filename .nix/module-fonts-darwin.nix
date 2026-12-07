@@ -1,97 +1,49 @@
 # Fonts on the mac: nixpkgs packages, overrides that trim the big
-# families, and single files fetched from upstream at pinned commits.
-{ lib, pkgs, ... }:
+# families, and a few font dirs fetched from upstream repos.
+{ pkgs, ... }:
 
 let
-  # Single TTFs straight from upstream repos at pinned commits, for
-  # families nixpkgs lacks or only ships in bulk:
-  # - `google-fonts.override` downloads all of google/fonts (GBs,
-  #   never cached), and its pin predates Google Sans
-  # - `noto-fonts` is ~200 families; `noto-fonts.override` subsets
-  #   it but fetches its 2 GiB source on every nixpkgs bump
-  googleFontsRepo = {
-    repo = "google/fonts";
-    rev = "4662aa00aa3cbe69de11428b65ead922c2ab9683";
-  };
-  notoFontsRepo = {
-    repo = "notofonts/notofonts.github.io";
-    rev = "265bd13935d6ceead9fd47043e435612dccb7efa";
-  };
-
-  # `file` is upstream's path in the repo; installed without the
-  # `[axes]` part, which store paths don't allow.
-  pinnedFontFiles = [
-    {
-      source = googleFontsRepo;
-      file = "ofl/fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf";
-      hash = "sha256-F3/2wPFOVVCjxiQkfNEYlhHU62XQALFJRMY9lnlYq7s=";
-    }
-    {
-      source = googleFontsRepo;
-      file = "ofl/fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf";
-      hash = "sha256-skRIxDcC+sTuhWeB1GGg37qNjllLbo4ZAjS3X+0sDgE=";
-    }
-    {
-      source = googleFontsRepo;
-      file = "ofl/robotoflex/RobotoFlex[GRAD,opsz,slnt,wdth,wght].ttf";
-      hash = "sha256-m1I/fYJZPfAQcXOEnruMgXRxod9LT7LDy/QM/YEMgoE=";
-    }
-    {
-      source = googleFontsRepo;
-      file = "ofl/googlesans/GoogleSans[GRAD,opsz,wght].ttf";
-      hash = "sha256-0Kh9g1qUS4tA0OgqVlG7WauXuTairu1ZRutX57KjqQo=";
-    }
-    {
-      source = googleFontsRepo;
-      file = "ofl/googlesans/GoogleSans-Italic[GRAD,opsz,wght].ttf";
-      hash = "sha256-tmYqvSExytGySHUBSafytkT4cevMmvf+TNETXNKQttE=";
-    }
-
-    # Latin, Cyrillic, Greek. Other scripts fall back to macOS's own.
-    {
-      source = notoFontsRepo;
-      file = "fonts/NotoSans/unhinted/variable-ttf/NotoSans[wdth,wght].ttf";
-      hash = "sha256-URzAS0Qv/MOyTWXCzHgL3/r0grILoK69yPJ7NwF/8PU=";
-    }
-    {
-      source = notoFontsRepo;
-      file = "fonts/NotoSans/unhinted/variable-ttf/NotoSans-Italic[wdth,wght].ttf";
-      hash = "sha256-DJx2IDgdcQrBYmmx8XVvnuBfpMO/cpP/BO9nI/zdvp8=";
-    }
-    {
-      source = notoFontsRepo;
-      file = "fonts/NotoSerif/unhinted/variable-ttf/NotoSerif[wdth,wght].ttf";
-      hash = "sha256-iRiAmIL/5h6zK68/SzQg/abAIvIhmxsCcnVdcOyrx94=";
-    }
-    {
-      source = notoFontsRepo;
-      file = "fonts/NotoSerif/unhinted/variable-ttf/NotoSerif-Italic[wdth,wght].ttf";
-      hash = "sha256-5cOt5bWbOvjEjCSRVYDKuZ8IO9coqBw0N0H8CaDHbJ8=";
-    }
-  ];
-
-  # "ofl/fraunces/Fraunces-Italic[...].ttf" -> "Fraunces-Italic.ttf"
-  fontName = file:
-    lib.head (lib.splitString "[" (baseNameOf file)) + ".ttf";
-
-  fetchPinnedFont = { source, file, hash }:
+  # Install every TTF in `dirs` of a GitHub repo at `rev`. Sparse
+  # checkout: only those dirs are downloaded, not the whole repo.
+  fontsFromRepo = { name, owner, repo, rev, hash, dirs }:
     let
-      dir = dirOf file;
-      base = lib.strings.escapeURL (baseNameOf file);
+      src = pkgs.fetchFromGitHub {
+        inherit owner repo rev hash;
+        sparseCheckout = dirs;
+      };
     in
-    pkgs.fetchurl {
-      name = fontName file;
-      url = "https://raw.githubusercontent.com/"
-        + "${source.repo}/${source.rev}/${dir}/${base}";
-      inherit hash;
-    };
+    pkgs.runCommand name { } ''
+      for dir in ${toString dirs}; do
+        install -m 444 -Dt $out/share/fonts/truetype ${src}/$dir/*.ttf
+      done
+    '';
 
-  pinnedFonts = pkgs.runCommand "fonts-pinned" { } (
-    lib.concatMapStrings (font: ''
-      install -m 444 -D ${fetchPinnedFont font} \
-        $out/share/fonts/truetype/${fontName font.file}
-    '') pinnedFontFiles
-  );
+  # Not in nixpkgs on their own: `google-fonts.override` pulls a
+  # ~1.2 GB source whose pin lacks Google Sans, and `pkgs.fraunces`
+  # ships 200+ static duplicates of the variable font.
+  googleFonts = fontsFromRepo {
+    name = "google-fonts-picked";
+    owner = "google";
+    repo = "fonts";
+    rev = "4662aa00aa3cbe69de11428b65ead922c2ab9683";
+    hash = "sha256-MDYuEey+9blvwKQfVKbpPO6uKiAyN0KM/ihW/7ECtsM=";
+    dirs = [ "ofl/fraunces" "ofl/googlesans" ];
+  };
+
+  # Noto Sans + Serif: Latin, Cyrillic, Greek. Other scripts fall
+  # back to macOS's own. `noto-fonts` is ~200 families, and its
+  # `variants` override pulls a 750 MB source.
+  notoFonts = fontsFromRepo {
+    name = "noto-fonts-picked";
+    owner = "notofonts";
+    repo = "notofonts.github.io";
+    rev = "265bd13935d6ceead9fd47043e435612dccb7efa";
+    hash = "sha256-wRFG68H6yJQPEyU+nSArl85P+K7/jyDUNWzhdkr8v+U=";
+    dirs = [
+      "fonts/NotoSans/unhinted/variable-ttf"
+      "fonts/NotoSerif/unhinted/variable-ttf"
+    ];
+  };
 in
 {
   # Installed into /Library/Fonts/Nix Fonts.
@@ -101,6 +53,7 @@ in
     source-sans # Source Sans 3
     jost
     geist-font # Geist + Geist Mono
+    roboto-flex
 
     # serif
     source-serif # Source Serif 4
@@ -117,7 +70,9 @@ in
       families = [ "sans" "sans-condensed" "serif" "mono" ];
     })
 
-    # Fraunces, Roboto Flex, Google Sans, Noto Sans + Serif
-    pinnedFonts
+    # Fraunces, Google Sans
+    googleFonts
+
+    notoFonts
   ];
 }
