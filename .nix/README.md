@@ -37,7 +37,7 @@ a layer when it grows past ~5 files is a pure `git mv`.
 ├── module-ollama-desktop.nix # ollama on loopback only;
 │                            # launchd on mac, services.ollama on NixOS
 ├── module-desktop-darwin.nix # the mac desktop below the apps: system
-│                             # defaults, Touch ID for sudo
+│                             # defaults, fonts, Touch ID for sudo
 ├── module-desktop-linux.nix # the NixOS desktop below the apps: sway +
 │                            # bar/launcher/notifications/lock/screenshots,
 │                            # greetd autologin, keyd remaps, pipewire,
