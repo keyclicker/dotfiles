@@ -43,8 +43,9 @@ let
       builtins.readDir ../.agents/skills
     )
   );
-  # Codex-only skills stay out of Claude's skill list
+  # Codex-only skills stay out of Claude and Antigravity
   codexOnlySkills = [ "codex-model" ];
+  sharedSkills = lib.subtractLists codexOnlySkills skillNames;
   skillLinks =
     dir: names:
     lib.listToAttrs (
@@ -119,8 +120,9 @@ in
       # per-file: ~/.gnupg holds keys and must stay 700
       ".gnupg/gpg.conf".source = link ".gnupg/gpg.conf";
     }
-    // skillLinks ".claude/skills" (lib.subtractLists codexOnlySkills skillNames)
+    // skillLinks ".claude/skills" sharedSkills
     // skillLinks ".codex/skills" skillNames
+    // skillLinks ".gemini/config/skills" sharedSkills
     // lib.optionalAttrs isDarwin {
       # brew shellenv
       ".config/zsh/.zprofile".source = link ".config/zsh/.zprofile";
