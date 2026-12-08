@@ -79,6 +79,7 @@ Brewfile       mac packages homebrew owns instead of nix
 .claude/       Claude Code: CLAUDE.md, skills
 .codex/        Codex: AGENTS.md, skills
 .agents/       shared agent instructions and skills; .claude, .codex, and .gemini link here
+AGENTS.md      this repo's own agent rules; CLAUDE.md imports it
 .scripts/      dots and utilities; linked into ~/.local/bin
 packages/      subprojects: InputSourceSelector (source of .scripts/input)
 ```
