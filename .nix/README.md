@@ -157,7 +157,7 @@ picks its own.
   the machine and skips QEMU's virtual ones: keys arriving over
   SPICE were remapped by the client already (karabiner on the mac).
 - **Per-entry links for shared dirs**: `~/.config`, `~/.claude`,
-  `~/.codex`, `~/.gnupg` are never owned wholesale — machine-local
+  `~/.codex`, `~/.gemini`, `~/.gnupg` are never owned wholesale — machine-local
   state (claude settings/transcripts, gpg keys, other apps' config)
   lives next to the linked entries.
 - **Modules own their packages**: a machine's package set is the merge

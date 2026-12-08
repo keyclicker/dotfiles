@@ -106,6 +106,7 @@ in
       ".claude/commands".source = link ".claude/commands";
       ".claude/agents".source = link ".claude/agents";
       ".codex/AGENTS.md".source = link ".codex/AGENTS.md";
+      ".gemini/AGENTS.md".source = link ".agents/AGENTS.md";
 
       # GUI tools that run on both platforms
       ".config/doom".source = link ".config/doom";
