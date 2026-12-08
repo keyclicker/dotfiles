@@ -78,7 +78,7 @@ Brewfile       mac packages homebrew owns instead of nix
                yabai + skhd + karabiner + linearmouse (mac)
 .claude/       Claude Code: CLAUDE.md, skills
 .codex/        Codex: AGENTS.md, skills
-.agents/       shared agent instructions and skills; .claude and .codex link here
+.agents/       shared agent instructions and skills; .claude, .codex, and .gemini link here
 .scripts/      dots and utilities; linked into ~/.local/bin
 packages/      subprojects: InputSourceSelector (source of .scripts/input)
 ```
