@@ -26,6 +26,8 @@ in
 
   home.sessionPath = [
     "${config.home.homeDirectory}/.local/bin"
+    # mbx's cargo shim, where installed: it must precede rustup's cargo.
+    "${config.xdg.dataHome}/mbx/bin"
     "${config.xdg.dataHome}/cargo/bin"
   ];
 }
