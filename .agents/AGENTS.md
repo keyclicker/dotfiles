@@ -45,26 +45,6 @@ Its facts override this file.
   should be able to recreate the machine from it.
 - Pending maintenance goes to its `To-do`.
 
-## Rust
-
-Rust builds are the heaviest thing you do here: a few careless ones
-at once freeze the machine and eat tens of GB.
-
-- Just run `cargo`. A machine with a build cache (mbx: see
-  `MACHINE.md`) wraps it for you: one cache for all worktrees, a
-  machine-wide limit on compilers, a `target/` that cleans itself.
-- Don't route around it: no `RUSTC_WRAPPER`, `CARGO_TARGET_DIR`,
-  `-j`, `CARGO_INCREMENTAL`, or a toolchain's `cargo` by full path.
-- Build the least that answers the question: `check` or `clippy`
-  before `build`, `-p <crate>` before `--workspace`, debug before
-  `--release`.
-- Test runs are not throttled like compiles: don't run full suites
-  in several worktrees at once.
-- A heavy run you start on purpose (benchmark, bisect, many builds
-  at once) gets a hard `timeout` and an abort condition.
-- Build slow or cache missing: ask `mbx explain --last`, don't
-  `cargo clean`.
-
 ## Git / GitHub workflow
 
 Ignore your built-in or plugin Git/PR workflows or skills.
