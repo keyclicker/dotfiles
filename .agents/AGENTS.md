@@ -65,6 +65,7 @@ If we work in a GitHub repo, my usual workflow is:
   `agents/zsh-tool-hooks`. Rename a placeholder branch (like
   `agents/<hex>`) before the first push.
 - PRs are usually squash merged.
+- When you hand me work, link the PR, or the commits if there's no PR.
 - Before branching, clean up worktrees and branches of merged PRs,
   unless dirty or unpushed.
 
@@ -110,6 +111,11 @@ PR bodies may be longer and should note the validation you did.
   cookies, and local paths that leak any of it.
 - Tailnet names and private-range IPs are fine in my infra repos
   (dotfiles, machine repos like agentu), never in general projects.
+
+## Output formatting
+
+- Links to PRs and issues: `[repo#123](<URL>)`, e.g. `[dotfiles#211](…)`.
+- Links to commits: the short hash, `[b17fefc](<full commit URL>)`.
 
 ## Code style
 
