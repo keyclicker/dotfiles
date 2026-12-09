@@ -40,7 +40,6 @@ export EDITOR='nvim'
 
 export PATH="$HOME/.emacs.d/bin:$PATH"
 export PATH="$HOME/.config/emacs/bin:$PATH"
-export PATH="$CARGO_HOME/bin:$PATH"
 
 export GPG_TTY=$(tty)
 export CLAUDE_CODE_NO_FLICKER=1
