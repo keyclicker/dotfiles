@@ -1,8 +1,9 @@
 ---
 name: rust
-description: Use before any `cargo` command in any project, also when
-  a script, `just` or `make` runs it for you. How to build Rust
-  without freezing the machine or filling the disk.
+description: Read once per session, when you start building, checking
+  or testing Rust with `cargo` (directly, or through a script, `just`
+  or `make`). No need to read it again before later commands. How to
+  build without freezing the machine or filling the disk.
 ---
 
 # Rust
