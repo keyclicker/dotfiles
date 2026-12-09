@@ -7,55 +7,61 @@ description: Use whenever you build, check, test or run Rust, meaning
 
 # Rust
 
-Rust builds are the heaviest thing agents do. A few careless ones at
-once freeze the whole machine. So build like someone else is using
-it too. Someone is: me, and ten other agents.
+Rust builds are the heaviest work agents do. Several agents building
+at once can use all the CPU and memory and freeze the machine, and
+each build can leave gigabytes of output behind.
 
-## Just run `cargo`
+## Use plain `cargo`
 
-Plain `cargo check`, `cargo test`, `cargo clippy`. Nothing clever.
+Run `cargo check`, `cargo test`, `cargo clippy` and so on, with no
+extra setup.
 
-On a machine with mbx (see `MACHINE.md`) `cargo` is already wrapped:
+Some machines have mbx installed (`MACHINE.md` says so). There,
+`cargo` already runs through it, and mbx does three things:
 
-- one build cache, shared by all worktrees
-- one limit on compilers for the whole machine
-- a `target/` that cleans up after itself
+- Shares one build cache between all worktrees, so a new worktree
+  doesn't rebuild everything.
+- Limits how many compilers run at once across the whole machine.
+- Deletes old build output by itself.
 
-It only works if you don't go around it. Leave these alone:
+This stops working if a build goes around mbx. Don't use any of
+these:
 
-| Don't touch                        | Because                         |
+| Don't use                          | What goes wrong                 |
 | ---------------------------------- | ------------------------------- |
-| `RUSTC_WRAPPER`, sccache           | it turns the cache off          |
-| `CARGO_TARGET_DIR`, `--target-dir` | that output outlives the        |
-|                                    | worktree                        |
-| `CARGO_INCREMENTAL`                | mbx already manages it          |
-| `/usr/bin/cargo`, `nix shell`'s    | it skips the cache and the      |
-| `cargo`, any `cargo` by full path  | project's pinned toolchain      |
+| `RUSTC_WRAPPER`, sccache           | mbx turns its cache off         |
+| `CARGO_TARGET_DIR`, `--target-dir` | the output is not removed with  |
+|                                    | the worktree                    |
+| `/usr/bin/cargo`, `nix shell`'s    | the build skips mbx and ignores |
+| `cargo`, any `cargo` by full path  | the project's `rust-toolchain`  |
 
-## Build less
+## Build only what you need
 
-Ask the cheapest question that answers yours:
+Pick the cheapest command that answers the question:
 
-- `check` or `clippy` before `build`
-- `-p <crate>` before `--workspace`
-- debug before `--release`
+- `cargo check` or `cargo clippy` instead of `cargo build`, when you
+  only need to know that the code compiles.
+- `-p <crate>` instead of `--workspace`, when you changed one crate.
+- A debug build instead of `--release`, unless you measure speed.
 
-## Tests are the dangerous part
+## Don't run many test suites at once
 
-Compiles are throttled. Test runs are not. Don't run full test
-suites in several worktrees at once: pick a crate, a test filter, or
-wait your turn.
+mbx limits compilers, but not running tests. Several full
+`cargo test` runs in different worktrees at the same time can still
+overload the machine. Run the tests of the crate you changed, or use
+a test filter, or wait for the other run to finish.
 
-## Heavy runs get a leash
+## Put a time limit on heavy runs
 
-Benchmarks, bisects, "let's build it eight times": always with a
-hard `timeout` and a condition to abort. An hour of swap thrashing
-is not a result.
+A benchmark, a bisect, or many builds started at once on purpose
+must have a hard `timeout`, and a condition that stops it early if
+the machine starts swapping.
 
-## When something is off
+## When something goes wrong
 
-- Slow build or no cache hits: ask `mbx explain --last`. Don't
-  `cargo clean`.
-- Stale or weird result: run it once with `MBX_DISABLE=1`, then tell
-  me. mbx is young.
-- Done with a worktree: remove it. Its build output goes with it.
+- The build is slow or the cache doesn't hit: run
+  `mbx explain --last`. It names the cause. Don't run `cargo clean`.
+- The result looks stale or wrong: run the same command once with
+  `MBX_DISABLE=1`. If that fixes it, mbx is at fault: tell the user.
+- You are done with a worktree: remove it. mbx then deletes its
+  build output.
