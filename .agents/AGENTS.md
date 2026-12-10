@@ -123,7 +123,8 @@ Don't forget that code should look beautiful.
 Always try to keep the spirit and style of the given programming
 language best practices.
 
-Let code breathe. Divide code into logical blocks and separate
+Let code breathe, function bodies included: tightly written code
+is unreadable. Divide code into logical blocks and separate them
 with empty vertical space.
 
 Document units: functions, classes, top level declarations.
