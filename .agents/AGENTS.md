@@ -103,24 +103,9 @@ PR bodies may be longer and should note the validation you did.
 - You MUST NOT add `Co-Authored-By`, "Generated with", or other agent
   branding.
 
-Squash merges: for a multi-commit PR, put only the commit titles in the
-body as `* <title>` bullets (no commit bodies), grouping consecutive
-commits by the same model under one `Assisted-by:` line:
-
-```
-* feat(games): add Gull Rock, a one-room Godot mystery prototype
-* fix(gull-rock): refresh hover labels every frame
-
-Assisted-by: Fable 5.2
-
-* feat(gull-rock): swap the synth stand-ins for SuperCollider sound design
-
-Assisted-by: Opus 5.5
-```
-
-For a single-commit PR, keep its normal message. Pass the formatted body
-explicitly when you squash-merge (e.g. `gh pr merge --squash --body`),
-not GitHub's default commit-message dump.
+Squash merges (multi-commit PR): body is `* <title>` bullets only (no
+commit bodies), grouped by consecutive model runs, each followed by a
+blank line and `Assisted-by:`. Pass `--body` (`gh pr merge --squash`).
 
 ### Secrets & personal info
 
