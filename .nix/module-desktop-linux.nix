@@ -25,6 +25,7 @@
       fuzzel
       mako
       grim
+      flameshot
       slurp
       wl-clipboard
       brightnessctl
