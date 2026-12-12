@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""mac-mouse-accel: macOS pointer acceleration as a libinput custom curve.
+
+Samples Apple's own mouse curve into the points of libinput's `custom`
+acceleration profile, so a mouse on Linux (X11) moves like a mouse on
+a mac at the same tracking speed.
+
+The curve (IOHIDFamily, IOHIDParametricAcceleration). Per tracking
+speed, `HIDAccelCurves` gives gains L, P, C, Q and two knees TL, TR:
+
+    f(x) = L·x + (P·x)² + (C·x)³ + (Q·x)⁴     up to x = TL
+           its tangent at TL                  up to x = TR
+           sqrt(m·x + b), tangent-continuous  beyond
+
+Per event, x = counts·67/dpi and the cursor moves f(x)·96/67 points.
+At r events/s that is T(v) = (96·r/67)·f(67·v/r) points/s for a mouse
+moving v in/s. libinput wants device units/ms in, pixels/ms out: at
+`dpi` counts per inch, x units/ms is v = x·1000/dpi in/s, and a mac
+point is `scale` pixels (the UI scale, like Retina's 2x).
+
+Sway has no custom profile (adaptive and flat only): X11 only.
+"""
+
+import argparse
+import math
+import subprocess
+import sys
+
+# Fixed-point 16.16, as IOKit stores it
+FIXED = 65536
+
+# Apple's mouse HIDAccelCurves (IOHIDFamily, WiredMouseAccel): index
+# (tracking speed · 65536), GainLinear, GainParabolic, GainCubic,
+# TangentSpeedLinear, TangentSpeedParabolicRoot. GainQuartic is 0.
+CURVES = [
+    (0, 65536, 0, 0, 524288, 0),
+    (8192, 70124, 26214, 5243, 537395, 1245184),
+    (32768, 74711, 36045, 6554, 543949, 1179648),
+    (45056, 79299, 46531, 7864, 550502, 1114112),
+    (57344, 83886, 57672, 9830, 557056, 1048576),
+    (65536, 88474, 69468, 11796, 563610, 983040),
+    (98304, 93061, 81920, 14418, 570163, 917504),
+    (131072, 97649, 95027, 17695, 576717, 851968),
+    (163840, 102236, 108790, 21627, 583270, 786432),
+    (196608, 104858, 123208, 26214, 589824, 786432),
+]
+
+# libinput takes at most 64 points
+MAX_POINTS = 64
+
+
+def curve_at(tracking):
+    """Return the curve's parameters for a tracking speed (0 to 3).
+
+    Interpolates linearly between table entries, as macOS does.
+    """
+
+    index = tracking * FIXED
+    lo = max(i for i, c in enumerate(CURVES) if c[0] <= index)
+    hi = min(lo + 1, len(CURVES) - 1)
+
+    span = CURVES[hi][0] - CURVES[lo][0]
+    t = (index - CURVES[lo][0]) / span if span else 0.0
+
+    mixed = [a + t * (b - a) for a, b in zip(CURVES[lo], CURVES[hi])]
+    return [value / FIXED for value in mixed[1:]]
+
+
+def mac_curve(tracking):
+    """Return f(x), Apple's device-speed to cursor-speed function."""
+
+    gl, gp, gc, tl, tr = curve_at(tracking)
+    gq = 0.0
+
+    def poly(x):
+        return gl * x + (gp * x) ** 2 + (gc * x) ** 3 + (gq * x) ** 4
+
+    # Tangent at TL, then a root continuing it from TR
+    m0 = gl + 2 * tl * gp**2 + 3 * tl**2 * gc**3 + 4 * tl**3 * gq**4
+    b0 = poly(tl) - m0 * tl
+
+    y1 = m0 * tr + b0
+    m1 = 2 * y1 * m0
+    b1 = y1**2 - m1 * tr
+
+    def f(x):
+        if x <= tl:
+            return poly(x)
+
+        if x <= tr or tr == 0:
+            return m0 * x + b0
+
+        return math.sqrt(m1 * x + b1)
+
+    return f
+
+
+def libinput_points(dpi, scale, rate, tracking, step):
+    """Sample the mac curve as libinput points, units/ms to px/ms."""
+
+    f = mac_curve(tracking)
+
+    def speed(x):
+        inches_per_s = x * 1000 / dpi
+        points_per_s = 96 * rate / 67 * f(67 * inches_per_s / rate)
+        return points_per_s * scale / 1000
+
+    return [speed(i * step) for i in range(MAX_POINTS)]
+
+
+def xorg_section(product, step, points):
+    """Return an xorg.conf InputClass applying the points to a mouse."""
+
+    joined = " ".join(f"{p:.4f}" for p in points)
+
+    return f"""\
+# macOS pointer acceleration, from the dotfiles' mac-mouse-accel
+Section "InputClass"
+  Identifier      "mac-mouse-accel"
+  MatchProduct    "{product}"
+  MatchIsPointer  "on"
+  Driver          "libinput"
+  Option          "AccelProfile" "custom"
+  Option          "AccelStepMotion" "{step}"
+  Option          "AccelPointsMotion" "{joined}"
+EndSection
+"""
+
+
+def apply_live(device, step, points):
+    """Set the curve on a running X server's device with xinput."""
+
+    def prop(name, *values):
+        subprocess.run(
+            ["xinput", "set-prop", device, f"libinput {name}", *values],
+            check=True,
+        )
+
+    prop("Accel Profile Enabled", "0", "0", "1")
+    prop("Accel Custom Motion Step", str(step))
+    prop("Accel Custom Motion Points", *(f"{p:.4f}" for p in points))
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="macOS pointer acceleration as libinput points.",
+    )
+    parser.add_argument(
+        "--dpi", type=float, default=1000,
+        help="mouse resolution, counts per inch (default 1000)",
+    )
+    parser.add_argument(
+        "--scale", type=float, default=1.0,
+        help="UI scale: pixels per mac point (default 1)",
+    )
+    parser.add_argument(
+        "--rate", type=float, default=120,
+        help="mac event rate the curve assumes, Hz (default 120)",
+    )
+    parser.add_argument(
+        "--tracking", type=float, default=0.6875,
+        help="macOS tracking speed, 0 to 3 (default 0.6875)",
+    )
+    parser.add_argument(
+        "--step", type=float, default=0.5,
+        help="libinput step, units/ms between points (default 0.5)",
+    )
+
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument(
+        "--xorg", metavar="PRODUCT",
+        help="print an xorg.conf InputClass matching this product name",
+    )
+    output.add_argument(
+        "--apply", metavar="DEVICE",
+        help="set the curve live on this xinput device",
+    )
+
+    args = parser.parse_args()
+
+    points = libinput_points(
+        args.dpi, args.scale, args.rate, args.tracking, args.step,
+    )
+
+    if args.xorg:
+        sys.stdout.write(xorg_section(args.xorg, args.step, points))
+    elif args.apply:
+        apply_live(args.apply, args.step, points)
+    else:
+        print(" ".join(f"{p:.4f}" for p in points))
+
+
+if __name__ == "__main__":
+    main()

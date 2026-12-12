@@ -1,0 +1,24 @@
+# The mac's key positions on a PC keyboard, for keyd: what karabiner
+# does on the mac, by position. Tab as esc, caps as ctrl, and the
+# ctrl/alt/meta rotation that puts meta ($mod in sway and i3) on the
+# physical Alt key, where cmd sits on a mac keyboard.
+#
+# Bindings only: a host's keyd config includes it under [main], after
+# its own [ids]. keyd includes only files in /etc/keyd, so a non-NixOS
+# host links it there (module-desktop-linux.nix reads it on NixOS):
+#
+#   sudo ln -s "$DOTFILES/.config/keyd/mac-layout" /etc/keyd/mac-layout
+#
+#   /etc/keyd/default.conf:
+#     [ids]
+#     *
+#
+#     [main]
+#     include mac-layout
+
+tab = esc
+capslock = leftcontrol
+leftcontrol = leftalt
+leftalt = leftmeta
+rightalt = tab
+rightcontrol = capslock
