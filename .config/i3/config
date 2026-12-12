@@ -1,0 +1,73 @@
+# i3: the X11 half. What sway reads the same way lives in
+# ~/.config/wm/common.conf; this file holds only what is i3's own.
+# Keep it in step with ~/.config/sway/config: same sections, same
+# order, each line the i3 spelling of sway's.
+#
+# Read the i3 user guide for a complete reference:
+# https://i3wm.org/docs/userguide.html
+
+### Variables
+
+# Logo key. Use Mod1 for Alt.
+set $mod Mod4
+
+# Your preferred terminal emulator
+set $term ghostty
+
+# Your preferred application launcher
+set $menu rofi -show drun
+
+# i3 binds keysyms on every layout already, and has no --locked
+set $bind bindsym
+set $bindlocked bindsym
+
+# Keyboard layouts, by name (xkb-switch)
+set $layout_us exec --no-startup-id xkb-switch -s us
+set $layout_ua exec --no-startup-id xkb-switch -s ua
+set $layout_ru exec --no-startup-id xkb-switch -s ru
+
+include ~/.config/wm/common.conf
+
+
+### Output configuration
+
+exec_always --no-startup-id feh --no-fehbg --bg-fill ~/Wallpapers/wallpaper.png
+
+# Outputs: xrandr, or the desktop's display settings
+
+
+### Idle configuration
+
+# Lock after 5 idle minutes, screens off after 10, lock before sleep
+exec_always --no-startup-id xset s 300 300 dpms 600 600 600
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 000000
+
+$bind $mod+Shift+p exec --no-startup-id i3lock -c 000000
+
+
+### Input configuration
+
+exec_always --no-startup-id setxkbmap -layout us,ua,ru -option '' -option grp:alt_shift_toggle
+
+
+### Session
+
+# Drag floating windows by holding down $mod and left mouse button.
+# Resize them with right mouse button + $mod.
+floating_modifier $mod
+
+# Start XDG autostart .desktop files (tray apps, agents, settings)
+exec --no-startup-id dex --autostart --environment i3
+
+# Restart i3 inplace (preserves your layout/session)
+$bind $mod+Shift+r restart
+
+# Exit i3 (logs you out of your X session)
+$bind $mod+Shift+e exec i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'
+
+
+### Status bar
+
+bar {
+    status_command i3status
+}
