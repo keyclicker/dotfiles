@@ -144,6 +144,9 @@ in
       ".config/sway".source = link ".config/sway";
       # i3, the X11 session (i3 itself from the distro, not nix)
       ".config/i3".source = link ".config/i3";
+      ".config/i3status".source = link ".config/i3status";
+      ".config/fontconfig/conf.d/60-sans-inter.conf".source =
+        link ".config/fontconfig/conf.d/60-sans-inter.conf";
       ".config/waybar".source = link ".config/waybar";
       ".config/fuzzel".source = link ".config/fuzzel";
       ".config/mako".source = link ".config/mako";

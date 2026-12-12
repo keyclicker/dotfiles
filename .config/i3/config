@@ -51,8 +51,10 @@ exec --no-startup-id nm-applet
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
+# wpctl instead of pactl: -l caps the volume at 150% (above 100% is
+# software gain, so it starts to distort)
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 10%+ && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%- && $refresh_i3status
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
 
@@ -81,6 +83,8 @@ bindsym $mod+Shift+q kill
 
 # start rofi (a program launcher; dmenu isn't installed). -dpi 1: Xft.dpi
 bindsym $mod+d exec --no-startup-id "rofi -modi drun,run -show drun -dpi 1"
+# the same, opened on run: any command in $PATH
+bindsym $mod+Shift+d exec --no-startup-id "rofi -modi drun,run -show run -dpi 1"
 # A more modern dmenu replacement is rofi:
 # bindcode $mod+40 exec "rofi -modi drun,run -show drun -dpi 1"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -243,6 +247,24 @@ bindsym $mod+r mode "resize"
 bar {
         position top
         status_command i3status
+        # Even space between blocks, no divider lines
+        separator_symbol "    "
+
+        # See-through background (picom composites it)
+        i3bar_command i3bar --transparency
+
+        # Tokyo Night Moon, Neovim's theme (tokyonight.nvim extras)
+        colors {
+                background #1e2030ee
+                statusline #c8d3f5
+                separator  #444a73
+                #                  border  bg      text
+                focused_workspace  #82aaff #82aaff #1e2030
+                active_workspace   #2f334d #2f334d #c8d3f5
+                inactive_workspace #1e2030 #1e2030 #636da6
+                urgent_workspace   #ff757f #ff757f #1e2030
+                binding_mode       #ff757f #ff757f #1e2030
+        }
 }
 
 
@@ -255,6 +277,9 @@ bar {
 # Thin borders instead of title bars, gaps between windows
 default_border pixel 2
 default_floating_border pixel 2
+# Apps that ask for no decorations (T3, Ghostty) get none at all, so
+# give every window the border anyway
+for_window [all] border pixel 2
 gaps inner 10
 gaps outer 0
 
