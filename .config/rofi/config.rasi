@@ -1,0 +1,11 @@
+/* rofi: launcher, window switcher and menus (i3 and sway) */
+
+configuration {
+    show-icons:          true;
+    font:                "JetBrains Mono 11";
+    /* Names only: drop the "(File Manager)" generic names */
+    drun-display-format: "{name}";
+    window-format:       "{c:12}  {t}";
+}
+
+@theme "tokyo-night"

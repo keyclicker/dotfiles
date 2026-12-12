@@ -1,0 +1,21 @@
+#!/bin/sh
+# power-menu: lock, log out, suspend, reboot or shut down, picked in rofi.
+# Works under i3 and sway
+
+choice=$(printf '%s\n' Lock 'Log out' Suspend Reboot 'Shut down' |
+    rofi -dmenu -i -p power -dpi 1) || exit 0
+
+# Log out of whichever window manager runs this session
+if [ -n "$SWAYSOCK" ]; then
+    wm_exit="swaymsg exit"
+else
+    wm_exit="i3-msg exit"
+fi
+
+case $choice in
+    Lock)        loginctl lock-session ;;
+    'Log out')   $wm_exit ;;
+    Suspend)     systemctl suspend ;;
+    Reboot)      systemctl reboot ;;
+    'Shut down') systemctl poweroff ;;
+esac

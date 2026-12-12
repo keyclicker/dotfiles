@@ -1,0 +1,28 @@
+/* Tokyo Night Moon as an icon grid, for the app launcher */
+
+@import "tokyo-night"
+
+window {
+    width: 52em;
+}
+
+listview {
+    columns:      5;
+    lines:        3;
+    fixed-height: true;
+    spacing:      0.4em;
+}
+
+element {
+    orientation: vertical;
+    children:    [ element-icon, element-text ];
+    padding:     0.8em 0.4em;
+}
+
+element-icon {
+    size: 3em;
+}
+
+element-text {
+    horizontal-align: 0.5;
+}

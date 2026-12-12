@@ -146,6 +146,7 @@ in
       ".config/i3".source = link ".config/i3";
       ".config/i3status-rust".source = link ".config/i3status-rust";
       ".config/flameshot".source = link ".config/flameshot";
+      ".config/rofi".source = link ".config/rofi";
       ".config/fontconfig/conf.d/60-default-fonts.conf".source =
         link ".config/fontconfig/conf.d/60-default-fonts.conf";
       ".config/waybar".source = link ".config/waybar";
@@ -155,6 +156,9 @@ in
 
       # macOS pointer acceleration for libinput (X11)
       ".local/bin/mac-mouse-accel".source = link ".scripts/mac-mouse-accel";
+
+      # rofi menu: lock, log out, suspend, reboot, shut down
+      ".local/bin/power-menu".source = link ".scripts/power-menu";
     };
 
     # Used for backwards compatibility, please read the changelog before

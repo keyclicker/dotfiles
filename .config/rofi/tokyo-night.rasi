@@ -1,0 +1,62 @@
+/*
+ * Tokyo Night Moon: one box with the bar's colors, the selection in
+ * blue. Sizes in em, so they follow rofi's -dpi
+ */
+
+* {
+    bg:     #1e2030ee;
+    fg:     #c8d3f5;
+    dim:    #636da6;
+    accent: #82aaff;
+    sel:    #2f334d;
+
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    width:            40em;
+    padding:          0.8em;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing:  0.6em;
+    padding:  0 0 0.6em 0;
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "";
+}
+
+listview {
+    lines:        8;
+    fixed-height: false;
+    scrollbar:    false;
+}
+
+element {
+    padding: 0.4em 0.5em;
+    spacing: 0.6em;
+}
+
+element selected {
+    background-color: @sel;
+    text-color:       @accent;
+}
+
+element-text, element-icon {
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+element-icon {
+    size: 1.2em;
+}
