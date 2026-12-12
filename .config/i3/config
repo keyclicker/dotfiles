@@ -292,6 +292,14 @@ client.focused #6b84b8 #6b84b8 #ffffff #e5c07b #6b84b8
 client.focused_inactive #3e424b #3e424b #c0c4cc #3e424b #3e424b
 client.unfocused #3e424b #3e424b #c0c4cc #3e424b #3e424b
 
+# ---- Autotiling ------------------------------------------
+
+# Split each new window along the focused one's longer side (a spiral);
+# $mod+b / $mod+v still override it for the next window. Golden ratio:
+# split side by side only once a window is 1.618x wider than tall, and
+# give the new window 0.764 of an equal half, 38.2% of the pair
+exec_always --no-startup-id autotiling --splitratio 1.618 --splitwidth 0.764 --splitheight 0.764
+
 # ---- Screen ----------------------------------------------
 
 # No idle lock: blank the screen after 10 minutes, never lock it.
