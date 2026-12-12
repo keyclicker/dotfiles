@@ -18,6 +18,9 @@ moving v in/s. libinput wants device units/ms in, pixels/ms out: at
 `dpi` counts per inch, x units/ms is v = x·1000/dpi in/s, and a mac
 point is `scale` pixels (the UI scale, like Retina's 2x).
 
+The Magic Mouse uses this same curve table; it only reports slower
+(r ≈ 89 Hz over Bluetooth), which accelerates slightly more.
+
 Sway has no custom profile (adaptive and flat only): X11 only.
 """
 
@@ -154,8 +157,9 @@ def main():
         help="UI scale: pixels per mac point (default 1)",
     )
     parser.add_argument(
-        "--rate", type=float, default=120,
-        help="mac event rate the curve assumes, Hz (default 120)",
+        "--rate", type=float, default=89,
+        help="mac mouse report rate, Hz (default 89: Magic Mouse 2 "
+        "over Bluetooth, 11.25 ms)",
     )
     parser.add_argument(
         "--tracking", type=float, default=0.6875,
