@@ -69,6 +69,13 @@ exec --no-startup-id picom --config /dev/null --backend glx --vsync
 for_window [class="Handy" title="^Recording$"] border none, floating enable
 no_focus [class="Handy" title="^Recording$"]
 
+# Start Handy here, with its own "Launch on startup" off: it rewrites its
+# autostart entry on every launch. GTK3 scales X11 windows only by whole
+# numbers, so at Xft.dpi 144 WebKit zooms Handy's pages 1.5x inside windows
+# sized for 1x, and the pill's top was cut off. Scale windows 2x and fonts
+# 0.5x instead: pages still render at Xft.dpi / 96, with room to spare
+exec --no-startup-id env GDK_SCALE=2 GDK_DPI_SCALE=0.5 handy
+
 # Start XDG autostart .desktop files (tray apps, agents, settings)
 exec --no-startup-id dex --autostart --environment i3
 
