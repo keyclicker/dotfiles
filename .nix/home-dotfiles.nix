@@ -145,6 +145,7 @@ in
       # i3, the X11 session (i3 itself from the distro, not nix)
       ".config/i3".source = link ".config/i3";
       ".config/i3status-rust".source = link ".config/i3status-rust";
+      ".config/flameshot".source = link ".config/flameshot";
       ".config/fontconfig/conf.d/60-default-fonts.conf".source =
         link ".config/fontconfig/conf.d/60-default-fonts.conf";
       ".config/waybar".source = link ".config/waybar";
