@@ -42,11 +42,9 @@ output * bg ~/Wallpapers/wallpaper.png fill
 
 ### Idle configuration
 
-# Lock after 5 idle minutes, screens off after 10, lock before sleep
+# Screens off after 10 idle minutes; no idle lock ($mod+Shift+p locks)
 exec swayidle -w \
-         timeout 300 'swaylock -f -c 000000' \
-         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f -c 000000'
+         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"'
 
 $bind $mod+Shift+p exec 'swaylock -f -c 000000'
 

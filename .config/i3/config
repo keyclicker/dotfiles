@@ -38,9 +38,8 @@ exec_always --no-startup-id feh --no-fehbg --bg-fill ~/Wallpapers/wallpaper.png
 
 ### Idle configuration
 
-# Lock after 5 idle minutes, screens off after 10, lock before sleep
-exec_always --no-startup-id xset s 300 300 dpms 600 600 600
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork -c 000000
+# Screens off after 10 idle minutes; no idle lock ($mod+Shift+p locks)
+exec_always --no-startup-id xset s off dpms 600 600 600
 
 $bind $mod+Shift+p exec --no-startup-id i3lock -c 000000
 
