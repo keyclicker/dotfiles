@@ -112,6 +112,11 @@ PR bodies may be longer and should note the validation you did.
 - Tailnet names and private-range IPs are fine in my infra repos
   (dotfiles, machine repos like agentu), never in general projects.
 
+## Language
+
+Chat in English, even when I write in Ukrainian. Use Ukrainian only
+when I ask, dev-style: English jargon and identifiers stay as is.
+
 ## Output formatting
 
 - Links to PRs and issues: `[repo#123](<URL>)`, e.g. `[dotfiles#211](…)`.
