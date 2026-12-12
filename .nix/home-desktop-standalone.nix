@@ -26,6 +26,9 @@
     # The serif default (see .config/fontconfig); Inter comes from the
     # distro (fonts-inter)
     source-serif
+
+    # Draw on the screen (arrows, circles) to point at things
+    gromit-mpx
   ];
 
   # Let fontconfig find fonts in the nix profile
