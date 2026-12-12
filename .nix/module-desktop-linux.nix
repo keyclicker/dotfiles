@@ -111,6 +111,7 @@
       jetbrains-mono # the family the configs name
       nerd-fonts.jetbrains-mono # same glyphs plus the icons waybar uses
       inter # sans-serif, see .config/fontconfig
+      source-serif # serif, the same
       noto-fonts
       noto-fonts-color-emoji
     ];
@@ -120,7 +121,10 @@
         "Inter"
         "Noto Sans"
       ];
-      serif = [ "Noto Serif" ];
+      serif = [
+        "Source Serif 4"
+        "Noto Serif"
+      ];
       emoji = [ "Noto Color Emoji" ];
     };
   };

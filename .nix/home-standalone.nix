@@ -76,6 +76,10 @@ in
     # nerd-fonts.jetbrains-mono.
     nerd-fonts.symbols-only
 
+    # The serif default (see .config/fontconfig); Inter comes from the
+    # distro (fonts-inter)
+    source-serif
+
     # The bar's status text (i3bar on i3, swaybar on sway)
     i3status-rust
   ];
