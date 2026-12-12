@@ -85,8 +85,6 @@ or I review code in master worktree.
   ```
   feat(x): add y (#12)
 
-  Y was missing, so add it.
-
   * feat(x): add y
   * fix(x): fix z
   * docs(x): word y
