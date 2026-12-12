@@ -64,20 +64,7 @@ If we work in a GitHub repo, my usual workflow is:
 - Branches: `agents/<slug>`, kebab-case, 2-4 words, area first:
   `agents/zsh-tool-hooks`. Rename a placeholder branch (like
   `agents/<hex>`) before the first push.
-- PRs are usually squash merged, like this:
-
-  ```
-  feat(x): add y (#12)
-
-  * feat(x): add y
-  * fix(x): fix z
-
-  Assisted-by: Opus 5.5
-
-  * docs(x): word y
-
-  Assisted-by: Fable 5.2
-  ```
+- PRs are usually squash merged.
 - When you hand me work, link the PR, or the commits if there's no PR.
 - Before branching, clean up worktrees and branches of merged PRs,
   unless dirty or unpushed.
@@ -93,6 +80,20 @@ or I review code in master worktree.
 - Size them to the change, like real people do: a few lines for a
   small fix, more for a big change, never a wall.
 - Hard-wrap PR and issue text at 80 chars: GitHub's view is too wide.
+- Squash merge message, by example:
+
+  ```
+  feat(x): add y (#12)
+
+  * feat(x): add y
+  * fix(x): fix z
+
+  Assisted-by: Opus 5.5
+
+  * docs(x): word y
+
+  Assisted-by: Fable 5.2
+  ```
 
 ### Titles and Messages
 
