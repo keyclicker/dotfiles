@@ -70,25 +70,7 @@ in
     # Terminfo for terminals the distro's ncurses doesn't know yet;
     # picked up via TERMINFO_DIRS exported in .zshenv.
     ghostty.terminfo
-
-    # Icons only (no letters), a fallback after the text font: the
-    # bar's volume and clock icons. NixOS gets them from its own
-    # nerd-fonts.jetbrains-mono.
-    nerd-fonts.symbols-only
-
-    # The serif default (see .config/fontconfig); Inter comes from the
-    # distro (fonts-inter)
-    source-serif
-
-    # The bar's status text (i3bar on i3, swaybar on sway)
-    i3status-rust
-
-    # New windows split along the focused window's longer side (i3, sway)
-    autotiling
   ];
-
-  # Let fontconfig find fonts in the nix profile
-  fonts.fontconfig.enable = true;
 
   # No "N unread news items" after every switch: it pops up as a
   # desktop notification
