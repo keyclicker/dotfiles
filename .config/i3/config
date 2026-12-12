@@ -80,11 +80,11 @@ bindsym $mod+Return exec i3-sensible-terminal
 
 # kill focused window
 bindsym $mod+Shift+q kill
-
+# start rofi (a program launcher; dmenu isn't installed), as an app grid
 # start rofi (a program launcher; dmenu isn't installed). -dpi 1: Xft.dpi
-bindsym $mod+d exec --no-startup-id "rofi -modi drun,run -show drun -theme tokyo-night-grid -dpi 1"
+bindsym $mod+d exec --no-startup-id "rofi -modi drun,run -show drun -theme tokyo-night-grid"
 # the same, opened on run: any command in $PATH
-bindsym $mod+Shift+d exec --no-startup-id "rofi -modi drun,run -show run -dpi 1"
+bindsym $mod+Shift+d exec --no-startup-id "rofi -modi drun,run -show run"
 # A more modern dmenu replacement is rofi:
 # bindcode $mod+40 exec "rofi -modi drun,run -show drun -dpi 1"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -295,7 +295,7 @@ client.unfocused #3e424b #3e424b #c0c4cc #3e424b #3e424b
 # ---- Window switcher -------------------------------------
 
 # Jump to any window by typing its class or title
-bindsym $mod+Tab exec --no-startup-id "rofi -show window -dpi 1"
+bindsym $mod+Tab exec --no-startup-id "rofi -show window"
 
 # ---- Autotiling ------------------------------------------
 

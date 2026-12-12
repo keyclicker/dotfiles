@@ -1,7 +1,7 @@
 /*
  * Tokyo Night Moon as an app grid: a search bar floating above a card
  * of big icons, the window itself see-through. Corners slightly
- * rounded, in em so they scale with -dpi like the rest
+ * rounded, in em so they scale with dpi like the rest
  */
 
 @import "tokyo-night"
@@ -25,7 +25,7 @@ inputbar {
     spacing:          0.8em;
     padding:          1em 1.6em;
     background-color: @bg;
-    border:           2px;
+    border:           0.53mm;
     border-color:     @accent;
     border-radius:    0.25em;
 }

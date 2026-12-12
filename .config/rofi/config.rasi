@@ -1,6 +1,8 @@
 /* rofi: launcher, window switcher and menus (i3 and sway) */
 
 configuration {
+    /* Size by the monitor rofi opens on: the default ignores Xft.dpi */
+    dpi:                 1;
     show-icons:          true;
     font:                "JetBrains Mono 11";
     /* Names only: drop the "(File Manager)" generic names */

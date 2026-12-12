@@ -1,6 +1,7 @@
 /*
  * Tokyo Night Moon: one box with the bar's colors, the selection in
- * blue. Sizes in em, so they follow rofi's -dpi
+ * blue. Sizes in em, borders in mm, so all follow rofi's dpi (0.53mm
+ * is i3's 2px at 96 dpi)
  */
 
 * {
@@ -18,7 +19,7 @@ window {
     width:            40em;
     padding:          0.8em;
     background-color: @bg;
-    border:           2px;
+    border:           0.53mm;
     border-color:     @accent;
 }
 
