@@ -82,6 +82,9 @@ in
 
     # The bar's status text (i3bar on i3, swaybar on sway)
     i3status-rust
+
+    # New windows split along the focused window's longer side (i3, sway)
+    autotiling
   ];
 
   # Let fontconfig find fonts in the nix profile
