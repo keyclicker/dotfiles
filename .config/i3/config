@@ -60,8 +60,13 @@ floating_modifier $mod
 exec --no-startup-id picom --config /dev/null --backend glx --vsync
 
 # Handy's recording pill is a plain X window: float it where Handy puts
-# it, on every workspace, without stealing focus or a tile
-for_window [class="Handy" title="^Recording$"] floating enable, sticky enable, border none
+# it, without stealing focus or a tile. Drop the border before floating:
+# i3 frames a new float with the default title bar at the requested spot,
+# so the pill would land 42 px low, and GTK only re-sends a position that
+# changed, so the error would pile up on every show. No sticky either: GTK
+# replays it on the next map, and i3 then floats the pill with a title
+# bar before this rule runs
+for_window [class="Handy" title="^Recording$"] border none, floating enable
 no_focus [class="Handy" title="^Recording$"]
 
 # Start XDG autostart .desktop files (tray apps, agents, settings)
