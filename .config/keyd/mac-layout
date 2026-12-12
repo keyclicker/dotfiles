@@ -6,6 +6,9 @@
 # no app uses, on a key the board lacks, that every app can grab (X
 # names F18 XF86Launch9, so apps that want "F18" can't find it). A
 # tap, not a hold: keyd sends the combo on press.
+# Esc, where karabiner puts fn (the mac's layout key), switches the
+# layout: it sends Scroll Lock, which the host's xkb option
+# grp:sclk_toggle turns into the next layout.
 #
 # Bindings only: a host's keyd config includes it under [main], after
 # its own [ids]. keyd includes only files in /etc/keyd, so a non-NixOS
@@ -21,6 +24,7 @@
 #     include mac-layout
 
 tab = esc
+esc = scrolllock
 capslock = leftcontrol
 leftcontrol = leftalt
 leftalt = leftmeta

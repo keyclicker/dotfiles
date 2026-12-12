@@ -66,7 +66,8 @@ $bind $mod+Shift+p exec 'swaylock -f -c 000000'
 
     input type:keyboard {
         xkb_layout us,ua,ru
-        xkb_options grp:alt_shift_toggle
+        # Scroll Lock (keyd's Esc) cycles layouts, like fn on the mac
+        xkb_options grp:sclk_toggle
     }
 
     $bind $mod+u input type:keyboard xkb_switch_layout 0
