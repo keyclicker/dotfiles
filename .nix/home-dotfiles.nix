@@ -146,6 +146,9 @@ in
       ".config/fuzzel".source = link ".config/fuzzel";
       ".config/mako".source = link ".config/mako";
       ".config/pavucontrol.ini".source = link ".config/pavucontrol.ini";
+
+      # macOS pointer acceleration for libinput (X11)
+      ".local/bin/mac-mouse-accel".source = link ".scripts/mac-mouse-accel";
     };
 
     # Used for backwards compatibility, please read the changelog before

@@ -50,9 +50,9 @@
   };
 
   # Key remaps at the evdev level, before any compositor sees them:
-  # tab as esc, caps as ctrl, and the ctrl/alt/meta rotation that
-  # puts $mod (meta) on the physical Alt key, where cmd sits on a mac
-  # keyboard. Same idea as the karabiner profile on the mac.
+  # the mac's key positions, from .config/keyd/mac-layout (shared
+  # with non-NixOS hosts). Same idea as the karabiner profile on the
+  # mac.
   #
   # QEMU's virtual keyboards are excluded: keys arriving over SPICE
   # were already remapped by the client machine (karabiner on the
@@ -67,14 +67,10 @@
         "-0627:0001" # QEMU virtio / usb keyboard
         "-0001:0001" # QEMU ps/2 keyboard
       ];
-      settings.main = {
-        tab = "esc";
-        capslock = "leftcontrol";
-        leftcontrol = "leftalt";
-        leftalt = "leftmeta";
-        rightalt = "tab";
-        rightcontrol = "capslock";
-      };
+      extraConfig = ''
+        [main]
+        ${builtins.readFile ../.config/keyd/mac-layout}
+      '';
     };
   };
 
