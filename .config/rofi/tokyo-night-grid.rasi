@@ -49,6 +49,8 @@ listview {
     lines:            4;
     fixed-height:     true;
     fixed-columns:    true;
+    /* Fill rows left to right, like a grid, not columns */
+    flow:             horizontal;
     spacing:          0.4em;
     padding:          1em;
     background-color: @bg;
