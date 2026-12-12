@@ -1,26 +1,70 @@
-/* Tokyo Night Moon as an icon grid, for the app launcher */
+/*
+ * Tokyo Night Moon as an app grid: a search pill floating above a card
+ * of big icons, the window itself see-through
+ */
 
 @import "tokyo-night"
 
 window {
-    width: 52em;
+    width:            62em;
+    padding:          0;
+    border:           0;
+    background-color: transparent;
 }
 
+mainbox {
+    spacing:  1em;
+    children: [ inputbar, listview ];
+}
+
+/* ---- Search pill ---- */
+
+inputbar {
+    children:         [ textbox-search, entry ];
+    spacing:          0.8em;
+    padding:          1em 1.6em;
+    background-color: @bg;
+    border:           2px;
+    border-color:     @accent;
+    border-radius:    2em;
+}
+
+textbox-search {
+    str:        "";
+    expand:     false;
+    text-color: @accent;
+    font:       "Symbols Nerd Font 15";
+}
+
+entry {
+    placeholder:       "Search apps";
+    placeholder-color: @dim;
+    font:              "JetBrains Mono 15";
+}
+
+/* ---- Icon card ---- */
+
 listview {
-    columns:      5;
-    lines:        3;
-    fixed-height: true;
-    spacing:      0.4em;
+    columns:          7;
+    lines:            4;
+    fixed-height:     true;
+    fixed-columns:    true;
+    spacing:          0.4em;
+    padding:          1em;
+    background-color: @bg;
+    border-radius:    1.4em;
 }
 
 element {
-    orientation: vertical;
-    children:    [ element-icon, element-text ];
-    padding:     0.8em 0.4em;
+    orientation:   vertical;
+    children:      [ element-icon, element-text ];
+    spacing:       0.5em;
+    padding:       0.9em 0.3em;
+    border-radius: 0.8em;
 }
 
 element-icon {
-    size: 3em;
+    size: 3.6em;
 }
 
 element-text {
