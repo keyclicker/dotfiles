@@ -68,6 +68,8 @@ $bind $mod+Shift+e exec i3-nagbar -t warning -m 'You pressed the exit shortcut. 
 
 ### Status bar
 
+# On top, like waybar in sway
 bar {
+    position top
     status_command i3status
 }
