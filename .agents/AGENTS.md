@@ -65,7 +65,8 @@ If we work in a GitHub repo, my usual workflow is:
   `agents/zsh-tool-hooks`. Rename a placeholder branch (like
   `agents/<hex>`) before the first push.
 - PRs are usually squash merged. Squash message: one commit keeps
-  its body; several become a `* <subject>` list, no bodies. One footer.
+  its body; several become `* <subject>` lines, no bodies, each
+  model's run of them closed by its own footer.
 - When you hand me work, link the PR, or the commits if there's no PR.
 - Before branching, clean up worktrees and branches of merged PRs,
   unless dirty or unpushed.
