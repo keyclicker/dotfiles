@@ -80,7 +80,8 @@ or I review code in master worktree.
 - Size them to the change, like real people do: a few lines for a
   small fix, more for a big change, never a wall.
 - Hard-wrap PR and issue text at 80 chars: GitHub's view is too wide.
-- Squash merge message, by example:
+- Squash merge with `gh pr merge --squash --subject --body`: T3's
+  merge tool can't set the message. The message, by example:
 
   ```
   feat(x): add y (#12)
