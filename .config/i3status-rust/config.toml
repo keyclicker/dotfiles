@@ -1,0 +1,33 @@
+# i3status-rust: the text on the right of the bar (i3bar on i3, swaybar
+# on sway). The bar draws colors and separators (`bar { }` in the WM's
+# config), so the theme here is "native".
+
+icons_format = "{icon}"
+
+[theme]
+theme = "native"
+[theme.overrides]
+# No separators between blocks: the formats' own spaces set the gaps,
+# so layout and volume can sit closer than the date
+separator = ""
+
+[icons]
+icons = "awesome4"
+
+# Instant on layout change (X11 events); on sway use driver = "sway".
+# The icon: Font Awesome's keyboard, from Symbols Nerd Font
+[[block]]
+block = "keyboard_layout"
+driver = "xkbevent"
+format = "  $layout  "
+
+[[block]]
+block = "sound"
+format = " $icon $volume    "
+
+# Date and time as one block: they read together. Trailing spaces: the
+# same gap before the tray as between blocks
+[[block]]
+block = "time"
+interval = 5
+format = " $timestamp.datetime(f:'%a %b %-d  %H:%M')    "

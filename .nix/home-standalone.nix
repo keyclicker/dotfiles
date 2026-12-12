@@ -75,6 +75,9 @@ in
     # bar's volume and clock icons. NixOS gets them from its own
     # nerd-fonts.jetbrains-mono.
     nerd-fonts.symbols-only
+
+    # The bar's status text (i3bar on i3, swaybar on sway)
+    i3status-rust
   ];
 
   # Let fontconfig find fonts in the nix profile
