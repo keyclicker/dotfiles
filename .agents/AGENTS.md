@@ -85,14 +85,13 @@ or I review code in master worktree.
   ```
   feat(x): add y (#12)
 
+  Y was missing, so add it.
+
   * feat(x): add y
   * fix(x): fix z
-
-  Assisted-by: Opus 5.5
-
   * docs(x): word y
 
-  Assisted-by: Fable 5.2
+  Assisted-by: Opus 5.5, Fable 5.2
   ```
 
 ### Titles and Messages
