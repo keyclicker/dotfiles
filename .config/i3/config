@@ -59,6 +59,11 @@ floating_modifier $mod
 # no effects, and no config file, not even a distro default
 exec --no-startup-id picom --config /dev/null --backend glx --vsync
 
+# Handy's recording pill is a plain X window: float it where Handy puts
+# it, on every workspace, without stealing focus or a tile
+for_window [class="Handy" title="^Recording$"] floating enable, sticky enable, border none
+no_focus [class="Handy" title="^Recording$"]
+
 # Start XDG autostart .desktop files (tray apps, agents, settings)
 exec --no-startup-id dex --autostart --environment i3
 
