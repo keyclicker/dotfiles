@@ -1,7 +1,10 @@
 # The mac's key positions on a PC keyboard, for keyd: what karabiner
 # does on the mac, by position. Tab as esc, caps as ctrl, and the
 # ctrl/alt/meta rotation that puts meta ($mod in sway and i3) on the
-# physical Alt key, where cmd sits on a mac keyboard.
+# physical Alt key, where cmd sits on a mac keyboard. Win, where the
+# mac's option sits, is the dictation key: super+F18 (XF86Launch9 in
+# xkb), as option sends ctrl+F18 for Wispr Flow on the mac. A tap, not
+# a hold: keyd sends the combo on press.
 #
 # Bindings only: a host's keyd config includes it under [main], after
 # its own [ids]. keyd includes only files in /etc/keyd, so a non-NixOS
@@ -20,5 +23,6 @@ tab = esc
 capslock = leftcontrol
 leftcontrol = leftalt
 leftalt = leftmeta
+leftmeta = M-f18
 rightalt = tab
 rightcontrol = capslock
