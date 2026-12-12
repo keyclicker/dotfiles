@@ -256,8 +256,7 @@ bar {
 default_border pixel 2
 default_floating_border pixel 2
 gaps inner 10
-gaps outer 4
-smart_gaps inverse_outer
+gaps outer 0
 
 # Focused window: a muted blue border
 # (class, border, background, text, split indicator, window border)
