@@ -55,6 +55,10 @@ exec_always --no-startup-id setxkbmap -layout us,ua,ru -option '' -option grp:al
 # Resize them with right mouse button + $mod.
 floating_modifier $mod
 
+# Composite like sway does, so transparent windows (overlays) blend in:
+# no effects, and no config file, not even a distro default
+exec --no-startup-id picom --config /dev/null --backend glx --vsync
+
 # Start XDG autostart .desktop files (tray apps, agents, settings)
 exec --no-startup-id dex --autostart --environment i3
 
