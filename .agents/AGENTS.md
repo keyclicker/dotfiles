@@ -114,15 +114,8 @@ PR bodies may be longer and should note the validation you did.
 
 ## Language
 
-Reply in English by default, even when I write or dictate in Ukrainian.
-
-Switch to Ukrainian only when I ask, and keep it how Ukrainian devs
-talk: English jargon stays English (commit, PR, merge, deploy, fix),
-in Latin script or naturally Ukrainianized ("запушити", "замерджити").
-Identifiers, code and commands never get translated.
-
-This only covers chat. Code, comments, commits, PRs and issues stay
-in English whatever language we chat in.
+Chat in English, even when I write in Ukrainian. Use Ukrainian only
+when I ask, dev-style: English jargon and identifiers stay as is.
 
 ## Output formatting
 
