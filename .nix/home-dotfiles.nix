@@ -142,6 +142,8 @@ in
       # The sway session (module-desktop-linux.nix installs what these
       # call)
       ".config/sway".source = link ".config/sway";
+      # i3, the X11 session (i3 itself from the distro, not nix)
+      ".config/i3".source = link ".config/i3";
       ".config/waybar".source = link ".config/waybar";
       ".config/fuzzel".source = link ".config/fuzzel";
       ".config/mako".source = link ".config/mako";
