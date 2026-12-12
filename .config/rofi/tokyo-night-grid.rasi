@@ -27,7 +27,7 @@ inputbar {
     background-color: @bg;
     border:           2px;
     border-color:     @accent;
-    border-radius:    0.5em;
+    border-radius:    0.25em;
 }
 
 textbox-search {
@@ -55,7 +55,7 @@ listview {
     spacing:          0.4em;
     padding:          1em;
     background-color: @bg;
-    border-radius:    0.5em;
+    border-radius:    0.25em;
 }
 
 element {
@@ -63,7 +63,7 @@ element {
     children:      [ element-icon, element-text ];
     spacing:       0.5em;
     padding:       0.9em 0.3em;
-    border-radius: 0.5em;
+    border-radius: 0.25em;
 }
 
 element-icon {
