@@ -338,6 +338,14 @@ exec_always --no-startup-id feh --no-fehbg --bg-fill ~/Wallpapers/wallpaper.png
 # Screenshot: pick an area, mark it up, copy or save
 bindsym $mod+x exec --no-startup-id flameshot gui
 
+# ---- Drawing on the screen -------------------------------
+
+# gromit-mpx: $mod+g draws on the screen (and again to stop), $mod+Shift+g
+# clears it. Its own F9 grab is off: the WM owns the keys, as on sway
+exec --no-startup-id gromit-mpx --key none
+bindsym $mod+g exec --no-startup-id gromit-mpx --toggle
+bindsym $mod+Shift+g exec --no-startup-id gromit-mpx --clear
+
 # ---- Compositor ------------------------------------------
 
 # Compositor, so transparent windows (Handy's pill) aren't drawn black
