@@ -2,10 +2,10 @@
 # does on the mac, by position. Tab as esc, caps as ctrl, and the
 # ctrl/alt/meta rotation that puts meta ($mod in sway and i3) on the
 # physical Alt key, where cmd sits on a mac keyboard. Win, where the
-# mac's option sits, is the dictation key: Pause, a key the board
-# lacks and every app can grab (X names F18 XF86Launch9, so apps that
-# want "F18" can't find it). Held and released like the real key, so
-# dictation apps can do push-to-talk too.
+# mac's option sits, is the dictation key: super+shift+Pause, a combo
+# no app uses, on a key the board lacks, that every app can grab (X
+# names F18 XF86Launch9, so apps that want "F18" can't find it). A
+# tap, not a hold: keyd sends the combo on press.
 #
 # Bindings only: a host's keyd config includes it under [main], after
 # its own [ids]. keyd includes only files in /etc/keyd, so a non-NixOS
@@ -24,6 +24,6 @@ tab = esc
 capslock = leftcontrol
 leftcontrol = leftalt
 leftalt = leftmeta
-leftmeta = pause
+leftmeta = M-S-pause
 rightalt = tab
 rightcontrol = capslock
