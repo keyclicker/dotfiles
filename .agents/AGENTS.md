@@ -112,6 +112,18 @@ PR bodies may be longer and should note the validation you did.
 - Tailnet names and private-range IPs are fine in my infra repos
   (dotfiles, machine repos like agentu), never in general projects.
 
+## Language
+
+Reply in English by default, even when I write or dictate in Ukrainian.
+
+Switch to Ukrainian only when I ask, and keep it how Ukrainian devs
+talk: English jargon stays English (commit, PR, merge, deploy, fix),
+in Latin script or naturally Ukrainianized ("запушити", "замерджити").
+Identifiers, code and commands never get translated.
+
+This only covers chat. Code, comments, commits, PRs and issues stay
+in English whatever language we chat in.
+
 ## Output formatting
 
 - Links to PRs and issues: `[repo#123](<URL>)`, e.g. `[dotfiles#211](…)`.
