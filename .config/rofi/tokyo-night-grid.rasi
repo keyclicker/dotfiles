@@ -6,6 +6,11 @@
 
 @import "tokyo-night"
 
+/* Sizes are in em, so the font scales the whole grid */
+* {
+    font: "JetBrains Mono 9";
+}
+
 window {
     width:            62em;
     padding:          0;
@@ -34,13 +39,13 @@ textbox-search {
     str:        "";
     expand:     false;
     text-color: @accent;
-    font:       "Symbols Nerd Font 15";
+    font:       "Symbols Nerd Font 12";
 }
 
 entry {
     placeholder:       "Search apps";
     placeholder-color: @dim;
-    font:              "JetBrains Mono 15";
+    font:              "JetBrains Mono 12";
 }
 
 /* ---- Icon card ---- */
