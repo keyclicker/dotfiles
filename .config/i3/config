@@ -295,7 +295,7 @@ client.unfocused #3e424b #3e424b #c0c4cc #3e424b #3e424b
 # ---- Window switcher -------------------------------------
 
 # Jump to any window by typing its class or title
-bindsym $mod+Tab exec --no-startup-id "rofi -show window -theme-str 'window { width: 32em; }'"
+bindsym $mod+Tab exec --no-startup-id "rofi -show window -theme-str 'window { width: 38em; }'"
 
 # ---- Autotiling ------------------------------------------
 
