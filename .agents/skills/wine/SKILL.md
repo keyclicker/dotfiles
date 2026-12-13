@@ -1,7 +1,8 @@
 ---
 name: wine
-description: Use when running, debugging or patching a Windows program
-  under Wine. Default stack from a fresh prefix to a patched Wine.
+description: Use when a Windows program (.exe, .msi, a game) has to run
+  on Linux, by running, debugging or patching it under Wine or Proton.
+  Default stack from a fresh prefix to a patched Wine.
 ---
 
 # Wine stack
@@ -10,18 +11,19 @@ Defaults, not rules. Deviate when the program calls for it, and say so.
 
 | Job                 | Default                                    |
 | ------------------- | ------------------------------------------ |
-| Runtime             | Wine from WineHQ, devel or staging         |
-| Isolation           | one `WINEPREFIX` per app; `bwrap`          |
+| Wine build          | WineHQ's, devel or staging                 |
+| Isolation           | `WINEPREFIX` per app; `bwrap` if untrusted |
 | Runtimes, fonts     | `winetricks`                               |
 | Games               | `umu-run` + Proton-GE (DXVK, VKD3D)        |
 | Installers          | silent flags; `innoextract`, `7z`,         |
 |                     | `cabextract`, `msiextract`                 |
 | Settings            | `wine reg`, `WINEDLLOVERRIDES`,            |
 |                     | `winecfg /v`                               |
-| GUI without a human | Xvfb, `xdotool`, screenshots               |
+| GUI without a human | own X display per host rules, `xdotool`,   |
+|                     | screenshots                                |
 | Trace               | `WINEDEBUG` channels; `strace -f`          |
 | Crashes             | `winedbg --gdb`, debug symbols             |
-| Inside the app      | `winedump`, `objdump -p`, rizin, Ghidra    |
+| Inspect the binary  | `winedump`, `objdump -p`, rizin, Ghidra    |
 |                     | headless; `ilspycmd` for .NET              |
 | Shims               | `mingw-w64`                                |
 | Patching Wine       | source build; `dlls/`, `.spec` stubs,      |
@@ -36,7 +38,12 @@ Defaults, not rules. Deviate when the program calls for it, and say so.
 - Lutris, Bottles and PlayOnLinux are GUIs over these pieces. Their
   recipes are the useful part.
 - Wine is not a sandbox: `Z:` is `/`.
-- Installers return early: `wineserver -w` waits for them.
+- `umu-run` brings its own `bwrap` container: it does not nest in
+  another one.
+- Installers return early: `wineserver -w` waits for them. Give it a
+  timeout, it hangs on a dialog nobody sees.
+- `wine explorer /desktop=name,1280x960 app.exe` keeps the app in one
+  window: easy to screenshot.
 - `WINEDLLOVERRIDES="mscoree,mshtml="` skips the Mono and Gecko
   prompts in a new prefix.
 - `+relay` is huge: `RelayInclude` and `RelayExclude` under
