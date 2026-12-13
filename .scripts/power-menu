@@ -3,7 +3,8 @@
 # Works under i3 and sway
 
 choice=$(printf '%s\n' Lock 'Log out' Suspend Reboot 'Shut down' |
-    rofi -dmenu -i -p power) || exit 0
+    rofi -dmenu -i -p power -theme-str 'window { width: 24em; }') ||
+    exit 0
 
 # Log out of whichever window manager runs this session
 if [ -n "$SWAYSOCK" ]; then

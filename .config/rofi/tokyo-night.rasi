@@ -1,7 +1,8 @@
 /*
- * Tokyo Night Moon: one box with the bar's colors, the selection in
- * blue. Sizes in em, borders in mm, so all follow rofi's dpi (0.53mm
- * is i3's 2px at 96 dpi)
+ * Tokyo Night Moon: a search bar floating above a card, both with the
+ * bar's colors and the selection in blue; the window itself see-through.
+ * Sizes in em, borders in mm, so all follow rofi's dpi (0.53mm is i3's
+ * 2px at 96 dpi); the font scales everything
  */
 
 * {
@@ -11,41 +12,64 @@
     accent: #82aaff;
     sel:    #2f334d;
 
+    font:             "JetBrains Mono 9";
     background-color: transparent;
     text-color:       @fg;
 }
 
 window {
-    width:            40em;
-    padding:          0.8em;
+    width:            44em;
+    padding:          0;
+    border:           0;
+    background-color: transparent;
+}
+
+mainbox {
+    spacing:  1em;
+    children: [ inputbar, listview ];
+}
+
+/* ---- Search bar ---- */
+
+inputbar {
+    children:         [ textbox-search, entry ];
+    spacing:          0.8em;
+    padding:          1em 1.6em;
     background-color: @bg;
     border:           0.53mm;
     border-color:     @accent;
+    border-radius:    0.25em;
 }
 
-inputbar {
-    children: [ prompt, entry ];
-    spacing:  0.6em;
-    padding:  0 0 0.6em 0;
-}
-
-prompt {
+textbox-search {
+    str:        "";
+    expand:     false;
     text-color: @accent;
+    font:       "Symbols Nerd Font 12";
 }
 
 entry {
-    placeholder: "";
+    placeholder:       "Search";
+    placeholder-color: @dim;
+    font:              "JetBrains Mono 12";
 }
 
+/* ---- Card ---- */
+
 listview {
-    lines:        8;
-    fixed-height: false;
-    scrollbar:    false;
+    lines:            8;
+    fixed-height:     false;
+    scrollbar:        false;
+    spacing:          0.2em;
+    padding:          0.8em;
+    background-color: @bg;
+    border-radius:    0.25em;
 }
 
 element {
-    padding: 0.4em 0.5em;
-    spacing: 0.6em;
+    spacing:       0.8em;
+    padding:       0.6em 0.8em;
+    border-radius: 0.25em;
 }
 
 element selected {
@@ -59,5 +83,5 @@ element-text, element-icon {
 }
 
 element-icon {
-    size: 1.2em;
+    size: 1.6em;
 }

@@ -1,74 +1,31 @@
-/*
- * Tokyo Night Moon as an app grid: a search bar floating above a card
- * of big icons, the window itself see-through. Corners slightly
- * rounded, in em so they scale with dpi like the rest
- */
+/* Tokyo Night Moon as an app grid: big icons in rows, names below */
 
 @import "tokyo-night"
 
-/* Sizes are in em, so the font scales the whole grid */
-* {
-    font: "JetBrains Mono 9";
-}
-
 window {
-    width:            62em;
-    padding:          0;
-    border:           0;
-    background-color: transparent;
-}
-
-mainbox {
-    spacing:  1em;
-    children: [ inputbar, listview ];
-}
-
-/* ---- Search bar ---- */
-
-inputbar {
-    children:         [ textbox-search, entry ];
-    spacing:          0.8em;
-    padding:          1em 1.6em;
-    background-color: @bg;
-    border:           0.53mm;
-    border-color:     @accent;
-    border-radius:    0.25em;
-}
-
-textbox-search {
-    str:        "";
-    expand:     false;
-    text-color: @accent;
-    font:       "Symbols Nerd Font 12";
+    width: 62em;
 }
 
 entry {
-    placeholder:       "Search apps";
-    placeholder-color: @dim;
-    font:              "JetBrains Mono 12";
+    placeholder: "Search apps";
 }
 
-/* ---- Icon card ---- */
-
 listview {
-    columns:          7;
-    lines:            4;
-    fixed-height:     true;
-    fixed-columns:    true;
+    columns:       7;
+    lines:         4;
+    fixed-height:  true;
+    fixed-columns: true;
     /* Fill rows left to right, like a grid, not columns */
-    flow:             horizontal;
-    spacing:          0.4em;
-    padding:          1em;
-    background-color: @bg;
-    border-radius:    0.25em;
+    flow:          horizontal;
+    spacing:       0.4em;
+    padding:       1em;
 }
 
 element {
-    orientation:   vertical;
-    children:      [ element-icon, element-text ];
-    spacing:       0.5em;
-    padding:       0.9em 0.3em;
-    border-radius: 0.25em;
+    orientation: vertical;
+    children:    [ element-icon, element-text ];
+    spacing:     0.5em;
+    padding:     0.9em 0.3em;
 }
 
 element-icon {
