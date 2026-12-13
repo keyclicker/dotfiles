@@ -1,86 +1,41 @@
 ---
 name: wine
 description: Use when running, debugging or patching a Windows program
-  under Wine. Default toolkit and the shape of a good session, with no
-  GUI launchers.
+  under Wine. Sets the direction of the session, not a manual: you
+  already know the tools.
 ---
 
 # Wine
 
-Hints, not rules. Lutris, Bottles and PlayOnLinux are GUIs over a
-prefix, env vars and `winetricks`: drive those directly. Their
-knowledge is still worth reading first: Lutris install scripts,
-ProtonDB, WineHQ AppDB and Bugzilla.
+Hints, not rules. You know Wine well, its source included: this is
+about direction, not facts.
 
-## Toolkit
+Before the first command, ask yourself what an expert's ideal session
+for this program would look like, then run that one. The first idea
+that comes to mind is usually a forum recipe.
 
-| Job               | Default                                        |
-| ----------------- | ---------------------------------------------- |
-| Runtime           | Wine from WineHQ's repo, devel or staging      |
-| Isolation         | one `WINEPREFIX` per app                       |
-| Runtimes, fonts   | `winetricks -q <verb>`                         |
-| Unpack installers | `innoextract`, `7z`, `cabextract`,             |
-|                   | `msiextract`                                   |
-| Settings          | `wine reg`, `WINEDLLOVERRIDES`,                |
-|                   | `winecfg /v win10`                             |
-| Display           | Xvfb, `xdotool`, screenshots                   |
-| Games             | `umu-run` with Proton-GE (DXVK, VKD3D)         |
-| Trace             | `WINEDEBUG` channels, log to a file            |
-| Crashes           | `winedbg --gdb`; `strace -f` for the Unix side |
-| Inspect the app   | `winedump`, `objdump -p`, rizin, Ghidra        |
-|                   | headless; `ilspycmd` for .NET                  |
-| Shim DLLs         | `mingw-w64`                                    |
-
-## A good session
-
-1. Look before you run: 32 or 64 bit, .NET or native, imports
-   (`winedump -j import`), installer type. Search the app's name in
-   AppDB, ProtonDB and Bugzilla.
-2. Make a fresh prefix. `WINEDLLOVERRIDES="mscoree,mshtml="` skips the
-   Mono and Gecko prompts.
-3. Install without clicking: `/S` (NSIS), `/VERYSILENT` (Inno),
-   `msiexec /i x.msi /qn`. Or unpack the installer and skip it.
-4. Run with stderr in a file. Start with the default channels plus
-   `+loaddll`. Add `+seh`, `+file`, `+reg` or `+module` when the
-   question calls for one.
-5. Read the log from the death backwards: the last `err:`, a missing
-   DLL (`err:module:import_dll`), `Call ... to unimplemented function`,
-   a repeating `fixme:`.
-6. Fix with the cheapest thing that works:
-   1. a `winetricks` verb or a native DLL override
-   2. a registry key or another Windows version
-   3. a shim DLL, or a patch to the app's binary
-   4. a patch to Wine
-7. Prove it works: the process is alive, the window exists, a
-   screenshot shows the app. Exit code 0 proves little.
-
-## Hints
-
-- Wine is not a sandbox: `Z:` is `/`. Run an untrusted binary in
-  `bwrap`, with only the prefix and the app's directory bound.
-- Installers fork and return early: `wineserver -w` waits for them,
-  `wineserver -k` kills what is left between runs.
-- `+relay` traces every API call and is huge. Narrow it with
-  `RelayInclude` and `RelayExclude` under
-  `HKCU\Software\Wine\Debug`.
-- `+pid,+tid,+timestamp` make a multi-process log readable.
-- Console programs need no display.
-- `winepath -w` and `winepath -u` convert paths.
-
-## Patching Wine
-
-- Look for an existing fix first: wine-staging's patches, Valve's
-  Proton fork, patches attached to the Bugzilla entry.
-- Build out of tree with `--enable-archs=i386,x86_64`: 32-bit apps
-  run with no multilib. Run `./wine` from the build tree on the same
-  prefix.
-- After an edit, `make` rebuilds only what changed: the loop takes
-  seconds.
-- An unimplemented function is a `stub` line in
-  `dlls/<name>/<name>.spec`. The tests in `dlls/<name>/tests` show
-  what Windows does.
-
-## Not a job for Wine
-
-Kernel drivers, anti-cheat, heavy DRM, USB dongles. Say so early and
-offer a Windows VM on QEMU/KVM, which scripts just as well.
+- You are not the user that Lutris, Bottles and PlayOnLinux were made
+  for. Drive the prefix, the env vars and `winetricks` yourself. Read
+  their recipes, AppDB and ProtonDB as notes, not as scripts.
+- Look before you run: the binary tells you its bitness, runtime,
+  imports and installer type for free.
+- Diagnose, don't guess: one trace, one hypothesis, one change. No
+  shotgun of `winetricks` verbs and DLL overrides.
+- The log points into source you can read. A `fixme:` or an
+  unimplemented function is a file in `dlls/`: open it before you
+  search forums.
+- Wine and the app are both patchable. Pick the cheapest fix you can
+  explain: a verb or an override, a setting, a shim or a binary
+  patch, a patch to Wine. Check staging, Proton and Bugzilla before
+  you write one.
+- The prefix is disposable, the recipe is the result. Leave a script
+  that rebuilds the working setup from nothing, not a prefix massaged
+  by hand.
+- Skip the GUI where you can: silent flags, or unpack the installer.
+  Where you can't, drive it and look at screenshots.
+- Prove it works by looking at it. Exit code 0 and a quiet log prove
+  little.
+- Wine is not a sandbox: `Z:` is `/`. Isolate a binary you don't
+  trust.
+- Kernel drivers, anti-cheat, heavy DRM, dongles: say early that Wine
+  is the wrong tool, and offer a Windows VM.
