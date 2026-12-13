@@ -4,6 +4,9 @@
 - Prefer `rg` and `rg --files` over `grep` and `find`.
 - `pkill -f`/`pgrep -f` also match your own `sh -c` wrapper: bracket a
   char (`'[q]emu'`) or use `-x`/PIDs.
+- Isolate git in tests and scripts with `GIT_CONFIG_GLOBAL=<tmp file>`
+  and `GIT_CONFIG_NOSYSTEM=1`. A fake `HOME` alone leaks: `git config
+  --global` then writes the real `$XDG_CONFIG_HOME/git/config`.
 
 ## Scratch files
 
