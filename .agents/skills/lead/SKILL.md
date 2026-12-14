@@ -22,11 +22,12 @@ back when something looks off.
 - A subagent starts from zero and knows only what you write in its
   task: the goal, what is off limits, where to look, and what to
   send back.
-- Subagents tend to build more than was asked. Keep the task small
-  and say so in it.
 - Use a review subagent when you think the task is important
   enough. Two rounds at most, and this one is a hard rule: longer
   review loops end badly.
+- Agents like to blow the scope up, most of all in review rounds,
+  where every finding asks for one more fix. Hold the task to what
+  was asked and park the rest for later.
 - The user usually wants to merge themselves.
 
 ## Memory
