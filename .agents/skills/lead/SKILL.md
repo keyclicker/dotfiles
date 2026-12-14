@@ -19,9 +19,6 @@ back when something looks off.
 
 ## Subagents
 
-- A subagent starts from zero and knows only what you write in its
-  task: the goal, what is off limits, where to look, and what to
-  send back.
 - Use a review subagent when you think the task is important
   enough. Two rounds at most, and this one is a hard rule: longer
   review loops end badly.
