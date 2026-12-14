@@ -46,8 +46,9 @@ finished stage as if for someone who has never seen the project
 
 ## Decisions
 
-Make the decisions yourself and keep going. When a phase is
-finished, tell the user about the ones they would want to know,
-each with the alternatives, so they can still turn it around.
+Make the decisions yourself and keep going. Track each one in the
+project's memory files as you make it, with the alternatives you
+passed over. When a phase is finished, tell the user about the
+ones they would want to know, so they can still turn it around.
 Leave out what was plainly yours to decide: a pile of decisions
 only makes them put all of it off.
