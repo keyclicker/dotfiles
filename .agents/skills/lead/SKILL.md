@@ -42,5 +42,11 @@ is fine; when one stops, a few lines do.
 Projects that use this skill are big enough that the user doesn't
 follow many of the implementation details. So write the brief of a
 finished stage as if for someone who has never seen the project
-(not literally): plain words, something to look at. Questions land
-better batched on one page, with your pick.
+(not literally): plain words, something to look at.
+
+## Decisions
+
+The user wants every important decision along the way, and none of
+the ones you can make yourself: a pile of decisions only makes them
+put all of it off. So decide what is obvious, and bring the rest
+batched on one page, with your pick.
