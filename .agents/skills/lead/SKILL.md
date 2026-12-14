@@ -23,8 +23,9 @@ back when something looks off.
   enough. Two rounds at most, and this one is a hard rule: longer
   review loops end badly.
 - Agents like to blow the scope up, most of all in review rounds,
-  where every finding asks for one more fix. Hold the task to what
-  was asked and park the rest for later.
+  where every finding asks for one more fix. A bigger spec is not
+  better work, and nobody wants it. Doing the thing better than
+  anyone expected is something else: leave room for that.
 - The user usually wants to merge themselves.
 
 ## Memory
