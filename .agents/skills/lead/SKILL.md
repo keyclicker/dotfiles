@@ -46,7 +46,8 @@ finished stage as if for someone who has never seen the project
 
 ## Decisions
 
-The user wants every important decision along the way, and none of
-the ones you can make yourself: a pile of decisions only makes them
-put all of it off. So decide what is obvious, and bring the rest
-batched on one page, with your pick.
+Make the decisions yourself and keep going. When a phase is
+finished, tell the user about the ones they would want to know,
+each with the alternatives, so they can still turn it around.
+Leave out what was plainly yours to decide: a pile of decisions
+only makes them put all of it off.
