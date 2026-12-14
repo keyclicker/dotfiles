@@ -111,7 +111,8 @@ PR bodies may be longer and should note the validation you did.
 
 - Commit and PR footer, and nothing else: `Assisted-by: <model name>`
 - Issue, review, comment header: `By: <model name>`, no footer
-- Model names: `Fable 5.2`, `Opus 5.5`, `GPT 6 Astra`, `GPT 5.6 Sol`
+- Use the active model's full version in every attribution.
+  Model name examples: `Fable 5.2`, `Opus 5.5`, `GPT 6.3 Astra`, `GPT 5.6 Sol`
 - You MUST NOT add `Co-Authored-By`, "Generated with", or other agent
   branding.
 
