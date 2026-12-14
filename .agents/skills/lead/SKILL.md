@@ -50,5 +50,4 @@ Make the decisions yourself and keep going. Track each one in the
 project's memory files as you make it, with the alternatives you
 passed over. When a phase is finished, tell the user about the
 ones they would want to know, so they can still turn it around.
-Leave out what was plainly yours to decide: a short list is the
-useful one.
+Leave out what was plainly yours to decide.
