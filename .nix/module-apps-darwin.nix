@@ -25,6 +25,7 @@
       "chatgpt"
       "claude"
       "t3-code"
+      "t3-code@nightly"
       # "muse" # cask disabled 2026-10-01: needs a signed download URL
 
       "postico"
