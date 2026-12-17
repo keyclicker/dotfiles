@@ -89,6 +89,137 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Remote Super via F16 in Moonlight and browsers (both Shifts + Space)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "^com\\.brave\\.Browser",
+                                            "^com\\.google\\.Chrome",
+                                            "^com\\.apple\\.Safari",
+                                            "^org\\.mozilla\\.firefox",
+                                            "^company\\.thebrowser\\.Browser$",
+                                            "^com\\.microsoft\\.edgemac",
+                                            "^app\\.zen-browser\\.zen$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "novnc_super",
+                                        "value": 0
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {"mandatory": ["left_shift", "right_shift"]}
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {"name": "novnc_super", "value": 1}
+                                    },
+                                    {
+                                        "set_notification_message": {
+                                            "id": "novnc_super",
+                                            "text": "Browser left ⌘ → remote Super"
+                                        }
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "basic",
+                                "conditions": [
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "^com\\.brave\\.Browser",
+                                            "^com\\.google\\.Chrome",
+                                            "^com\\.apple\\.Safari",
+                                            "^org\\.mozilla\\.firefox",
+                                            "^company\\.thebrowser\\.Browser$",
+                                            "^com\\.microsoft\\.edgemac",
+                                            "^app\\.zen-browser\\.zen$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "novnc_super",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": {"mandatory": ["left_shift", "right_shift"]}
+                                },
+                                "to": [
+                                    {
+                                        "set_variable": {"name": "novnc_super", "value": 0}
+                                    },
+                                    {
+                                        "set_notification_message": {"id": "novnc_super", "text": ""}
+                                    }
+                                ]
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {"vendor_id": 10730},
+                                            {"vendor_id": 5824}
+                                        ],
+                                        "type": "device_unless"
+                                    },
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": ["^com\\.moonlight-stream\\.Moonlight$"]
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": {"optional": ["any"]}
+                                },
+                                "to": [{"key_code": "f16"}],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "identifiers": [
+                                            {"vendor_id": 10730},
+                                            {"vendor_id": 5824}
+                                        ],
+                                        "type": "device_unless"
+                                    },
+                                    {
+                                        "type": "frontmost_application_if",
+                                        "bundle_identifiers": [
+                                            "^com\\.brave\\.Browser",
+                                            "^com\\.google\\.Chrome",
+                                            "^com\\.apple\\.Safari",
+                                            "^org\\.mozilla\\.firefox",
+                                            "^company\\.thebrowser\\.Browser$",
+                                            "^com\\.microsoft\\.edgemac",
+                                            "^app\\.zen-browser\\.zen$"
+                                        ]
+                                    },
+                                    {
+                                        "type": "variable_if",
+                                        "name": "novnc_super",
+                                        "value": 1
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "left_command",
+                                    "modifiers": {"optional": ["any"]}
+                                },
+                                "to": [{"key_code": "f16"}],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "My very own custom mappings.",
                         "manipulators": [
                             {
