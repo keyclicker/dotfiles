@@ -38,6 +38,11 @@
 
       "spotify"
       "prismlauncher"
+      "steam"
+      "pcsx2"
+      "retroarch-metal"
+      # "duckstation" # no cask (unsigned) and removed from nixpkgs;
+      #               # install from GitHub Releases
 
       "obs"
       "grandperspective"
