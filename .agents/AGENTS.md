@@ -4,6 +4,9 @@
 - Prefer `rg` and `rg --files` over `grep` and `find`.
 - `pkill -f`/`pgrep -f` also match your own `sh -c` wrapper: bracket a
   char (`'[q]emu'`) or use `-x`/PIDs.
+- Subagents: use your native tool by default for your own provider.
+  Use T3 Code's `delegate_task` for another provider/model, or in the
+  rare case the user needs a thread to talk to the subagent directly.
 
 ## Scratch files
 
@@ -189,6 +192,3 @@ Please help me keep in touch with the project state and
 direct my attention where it needs to be.
 
 I may dictate messages. Transcription may be incorrect.
-
-I was raised by the internet and stand-up comedy, so we love stupid,
-ironic and somewhat autistic humor here.
