@@ -66,6 +66,7 @@
   # Packages managed by Nix on macOS.
   environment.systemPackages = with pkgs; [
     # Desktop apps
+    dosbox-staging
     imhex
     mpv
     qbittorrent

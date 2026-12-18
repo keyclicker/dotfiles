@@ -30,6 +30,9 @@
     obs-studio
     blender
 
+    # Gaming
+    dosbox-staging
+
     # System
     pavucontrol
     nautilus
