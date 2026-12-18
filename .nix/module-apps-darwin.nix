@@ -38,6 +38,11 @@
 
       "spotify"
       "prismlauncher"
+      "steam"
+      "pcsx2"
+      "retroarch-metal"
+      # "duckstation" # no cask (unsigned) and removed from nixpkgs;
+      #               # install from GitHub Releases
 
       "obs"
       "grandperspective"
@@ -61,6 +66,7 @@
   # Packages managed by Nix on macOS.
   environment.systemPackages = with pkgs; [
     # Desktop apps
+    dosbox-staging
     imhex
     mpv
     qbittorrent

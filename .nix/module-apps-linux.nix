@@ -8,7 +8,7 @@
 # next to the output in flake.nix, this file only sets the options),
 # installed at activation, refreshed weekly on their own, so discord's
 # "update or else" never bites.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   environment.systemPackages = with pkgs; [
@@ -30,10 +30,18 @@
     obs-studio
     blender
 
+    # Gaming
+    dosbox-staging
+
     # System
     pavucontrol
     nautilus
   ];
+
+  # Steam is x86_64-only; native module over flatpak avoids sandbox
+  # issues with controllers, drives and Proton while still
+  # self-updating in ~/.local/share/Steam.
+  programs.steam.enable = pkgs.stdenv.hostPlatform.isx86_64;
 
   # Nautilus: removable media, trash, network shares.
   services.gvfs.enable = true;
@@ -48,6 +56,11 @@
       "com.spotify.Client"
       "md.obsidian.Obsidian"
       "org.telegram.desktop"
+      "org.duckstation.DuckStation"
+      "org.libretro.RetroArch"
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
+      "net.pcsx2.PCSX2"
     ];
 
     update.auto = {
