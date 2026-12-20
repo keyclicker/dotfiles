@@ -10,13 +10,13 @@
 
 ## Scratch files
 
-- `~/tmp`: a cache, not a trash can: what would be a pity to lose
-  or redo (downloads, builds, repo clones).
-- `/tmp`: the real trash: junk nobody will ever miss.
-- `~/public/`: files for me to open (pages, reports, videos).
-  Send me the URL (see MACHINE.md), in chat only: never in git
-  or on GitHub.
-- Nowhere else: not `~`, not the repo.
+- `/tmp`: all disposable scratch, builds, venvs, and test runs.
+- `~/artifacts/`: saved output and files for me to open (pages, reports,
+  renders, demos, videos). Send me the URL (see MACHINE.md), in chat
+  only: never in git or on GitHub. Static project links go in
+  `~/artifacts/sites/`.
+- `~/.cache`: reusable caches; `~/archive`: one-off backups.
+- Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
 ## HTML
 
@@ -25,7 +25,7 @@ make a static page that looks designed: color, clear visual
 hierarchy, some character. This is only about such answers, not my
 design taste in general: a real website or app gets its own design.
 
-Where `~/public/` is served, put it there instead of an inline
+Where `~/artifacts/` is served, put it there instead of an inline
 preview (e.g. T3 Code's HTML render).
 
 Any page you make, asked for in HTML or not: if it has light and dark
