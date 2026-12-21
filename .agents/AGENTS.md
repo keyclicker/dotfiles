@@ -10,10 +10,12 @@
 
 ## Scratch files
 
-- `/tmp`: all disposable scratch, builds, venvs, and test runs.
-- `~/artifacts/`: saved output and files for me to open (pages, reports,
-  renders, demos, videos). Send me the URL (see MACHINE.md), in chat
-  only: never in git or on GitHub. Static project links go in
+- `/tmp`: disposable scratch nobody will miss (throwaway builds, venvs,
+  test runs).
+- `~/artifacts/`: anything it would be a pity to lose or redo, plus
+  files for me to open — internal reports, useful scratch, research,
+  pages, renders, demos, videos. Send me the URL (see MACHINE.md), in
+  chat only: never in git or on GitHub. Static project links go in
   `~/artifacts/sites/`.
 - `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
