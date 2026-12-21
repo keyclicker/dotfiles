@@ -15,7 +15,7 @@
   renders, demos, videos). Send me the URL (see MACHINE.md), in chat
   only: never in git or on GitHub. Static project links go in
   `~/artifacts/sites/`.
-- `~/.cache`: reusable caches; `~/archive`: one-off backups.
+- `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
 ## HTML
