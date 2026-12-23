@@ -17,6 +17,9 @@
   pages, renders, demos, videos. Send me the URL (see MACHINE.md), in
   chat only: never in git or on GitHub. Static project links go in
   `~/artifacts/sites/`.
+- `~/assets/`: home for all reusable assets: sounds, samples, 3D models,
+  textures and the like. Look there before downloading. Save new ones
+  there, one folder per kind, with their source and licence.
 - `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
