@@ -37,8 +37,7 @@ LilyPond → PDF + MIDI → expression pass → per-track stems → mix → page
 - Stems: one per track (split the MIDI first), 48 kHz float WAV, all
   starting at t=0.
 - Headless `sclang`: `QT_QPA_PLATFORM=offscreen`, end with `0.exit`.
-- Choose samples for the piece, not from what is on disk. Download what
-  is missing to `~/assets/samples`.
+- Download assets to `~/assets/samples`.
 - SFZ libraries worth reaching for: Salamander piano, Virtual Playing
   Orchestra, VSCO 2 CE.
 - No `loudnorm`: it flattens dynamics.
