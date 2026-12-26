@@ -62,7 +62,8 @@ in
 
     # System monitors
     htop
-    btop-rocm # plain btop can't dlopen librocm_smi64: no AMD GPU
+    # ROCm GPU monitoring is only available on x86_64.
+    (if stdenv.hostPlatform.isx86_64 then btop-rocm else btop)
 
     # GitHub CLI: distro builds lag behind GitHub's API
     gh
