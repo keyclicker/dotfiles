@@ -18,7 +18,9 @@ threads). Recommend **DROP** only when clearly obsolete; otherwise **CONTINUE**.
   processes strictly by recorded handle (never by port/pattern; leave dirty
   edits untouched).
 - **Propose first:** closing open PRs/issues and settling the thread.
-- **Reply (15-second scan, no commit play-by-play):**
+- **On DROP:** give a one-line reason, note any cleanup done, and propose
+  closing/settling (skip the 4-bullet summary).
+- **On CONTINUE (15-second scan, no commit play-by-play):**
   - **What this is:** one sentence on the problem and why it still matters.
   - **Where it's at:** what's built, links/paths, rebase/CI/review state.
   - **What's left:** 1–3 bullets on real blockers or remaining work.
