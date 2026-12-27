@@ -8,19 +8,24 @@
   Use T3 Code's `delegate_task` for another provider/model, or in the
   rare case the user needs a thread to talk to the subagent directly.
 
-## Scratch files
+## Builds and artifacts
 
-- `/tmp`: disposable scratch nobody will miss (throwaway builds, venvs,
-  test runs).
-- `~/artifacts/`: anything it would be a pity to lose or redo, plus
-  files for me to open — internal reports, useful scratch, research,
-  pages, renders, demos, videos. Send me the URL (see MACHINE.md), in
-  chat only: never in git or on GitHub. Static project links go in
-  `~/artifacts/sites/`.
+Agents and subagents share scratch by project (repo name or `inbox`).
+
+- `/tmp/agents/<project>/` for one-off builds, tests, raw frames and logs.
+- `/var/tmp/agents/<project>/` for rebuildable work reused across sessions.
+- `~/.cache/agents/<tool-or-purpose>/` for caches shared across projects.
+  Leave tools' own caches in place.
+- `~/artifacts/` for things I might open (reports, demos, final renders)
+  and original or hard-to-reproduce data. One folder per task. Send me
+  the URL (see MACHINE.md) in chat only, never in git or on GitHub.
+  Static project links go in `~/artifacts/sites/`.
 - `~/assets/`: reusable assets (sounds, samples, 3D models, textures),
   one folder per kind, with their source and licence.
-- `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
+
+Verify the result works without scratch, then clean up your leftovers.
+Keep shared files until everyone is done.
 
 ## HTML
 
