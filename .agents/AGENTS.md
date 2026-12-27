@@ -10,23 +10,25 @@
 
 ## Builds and artifacts
 
-Direct build and test output to a private scratch directory per task.
-Clean up your own disposable files when done. Leave other agents' files
-alone.
+Keep each task's build and test output in one private scratch directory.
 
 - Use `/var/tmp` for build trees, virtual environments and test fixtures
   you can recreate but expect to reuse across sessions.
-- Use `/tmp` for one-off builds, test runs, intermediate frames and logs.
+- Use `/tmp` for bulky one-off builds, test runs, raw frames and logs.
 - Reserve `~/artifacts/` for things I might open or want to keep
   (reports, research, demos, final renders, review pages) and original
-  or hard-to-reproduce data. Copy over only the result and the files
-  it needs. Keep rebuildable intermediates in scratch.
+  or hard-to-reproduce data. Reuse one folder per task on follow-ups.
+  Copy over only the result and the files it needs.
   Send me the URL (see MACHINE.md) in chat only, never in git or on
   GitHub. Static project links go in `~/artifacts/sites/`.
 - `~/assets/`: reusable assets (sounds, samples, 3D models, textures),
   one folder per kind, with their source and licence.
 - `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
+
+Before handing off, check that the result works without scratch. Remove
+your disposable intermediates and failed attempts. Leave other agents'
+files and ongoing work alone.
 
 ## HTML
 
