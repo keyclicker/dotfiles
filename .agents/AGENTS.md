@@ -10,32 +10,22 @@
 
 ## Builds and artifacts
 
-Agents and subagents share one scratch folder per project. Use the repo
-name or `inbox`. Pass shared paths to subagents so they can reuse builds,
-inputs and intermediate files. Add a subfolder when you need isolation.
-Create the `agents/` roots as needed with mode `0700`. Point build output
-and the command's `TMPDIR` at the chosen directory.
+Agents and subagents share scratch by project (repo name or `inbox`).
 
-- `/tmp/agents/<project>/` for bulky one-off builds, tests, raw frames
-  and logs.
-- `/var/tmp/agents/<project>/` for build trees, virtual environments and
-  fixtures you can recreate but expect to reuse across sessions.
-- `~/.cache/agents/<tool-or-purpose>/` for caches agents and subagents
-  share across projects. Reuse compatible entries and keep them between
-  tasks. Leave tools' own caches in their usual locations.
-- Reserve `~/artifacts/` for things I might open or want to keep
-  (reports, research, demos, final renders, review pages) and original
-  or hard-to-reproduce data. Keep one folder per task with just the
-  result and the files it needs.
-  Send me the URL (see MACHINE.md) in chat only, never in git or on
-  GitHub. Static project links go in `~/artifacts/sites/`.
+- `/tmp/agents/<project>/` for one-off builds, tests, raw frames and logs.
+- `/var/tmp/agents/<project>/` for rebuildable work reused across sessions.
+- `~/.cache/agents/<tool-or-purpose>/` for caches shared across projects.
+  Leave tools' own caches in place.
+- `~/artifacts/` for things I might open (reports, demos, final renders)
+  and original or hard-to-reproduce data. One folder per task. Send me
+  the URL (see MACHINE.md) in chat only, never in git or on GitHub.
+  Static project links go in `~/artifacts/sites/`.
 - `~/assets/`: reusable assets (sounds, samples, 3D models, textures),
   one folder per kind, with their source and licence.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
-Before handing off, check that the result works without scratch. Clean
-up your disposable files and failed attempts. Keep shared files until
-everyone using them is done. Leave other agents' own files alone.
+Verify the result works without scratch, then clean up your leftovers.
+Keep shared files until everyone is done.
 
 ## HTML
 
