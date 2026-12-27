@@ -20,6 +20,9 @@ and the command's `TMPDIR` at the chosen directory.
   and logs.
 - `/var/tmp/agents/<project>/` for build trees, virtual environments and
   fixtures you can recreate but expect to reuse across sessions.
+- `~/.cache/agents/<tool-or-purpose>/` for caches agents and subagents
+  share across projects. Reuse compatible entries and keep them between
+  tasks. Leave tools' own caches in their usual locations.
 - Reserve `~/artifacts/` for things I might open or want to keep
   (reports, research, demos, final renders, review pages) and original
   or hard-to-reproduce data. Keep one folder per task with just the
@@ -28,7 +31,6 @@ and the command's `TMPDIR` at the chosen directory.
   GitHub. Static project links go in `~/artifacts/sites/`.
 - `~/assets/`: reusable assets (sounds, samples, 3D models, textures),
   one folder per kind, with their source and licence.
-- `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
 Before handing off, check that the result works without scratch. Clean
