@@ -10,15 +10,16 @@
 
 ## Builds and artifacts
 
-Group scratch by project, then task. Use the repo name or `inbox` and a
-short task slug. Reuse the task folder on follow-ups. Give concurrent
-tasks distinct names. Create the `agents/` roots as needed with mode
-`0700`. Direct build output and the command's `TMPDIR` to the task folder.
+Agents and subagents share one scratch folder per project. Use the repo
+name or `inbox`. Pass shared paths to subagents so they can reuse builds,
+inputs and intermediate files. Add a subfolder when you need isolation.
+Create the `agents/` roots as needed with mode `0700`. Point build output
+and the command's `TMPDIR` at the chosen directory.
 
-- `/tmp/agents/<project>/<task>/` for bulky one-off builds, tests, raw
-  frames and logs.
-- `/var/tmp/agents/<project>/<task>/` for build trees, virtual environments
-  and fixtures you can recreate but expect to reuse across sessions.
+- `/tmp/agents/<project>/` for bulky one-off builds, tests, raw frames
+  and logs.
+- `/var/tmp/agents/<project>/` for build trees, virtual environments and
+  fixtures you can recreate but expect to reuse across sessions.
 - Reserve `~/artifacts/` for things I might open or want to keep
   (reports, research, demos, final renders, review pages) and original
   or hard-to-reproduce data. Keep one folder per task with just the
@@ -30,9 +31,9 @@ tasks distinct names. Create the `agents/` roots as needed with mode
 - `~/.cache`: reusable caches.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
-Before handing off, check that the result works without scratch. Remove
-your failed attempts, disposable files and empty task folders. Leave
-other agents' files and ongoing work alone.
+Before handing off, check that the result works without scratch. Clean
+up your disposable files and failed attempts. Keep shared files until
+everyone using them is done. Leave other agents' own files alone.
 
 ## HTML
 
