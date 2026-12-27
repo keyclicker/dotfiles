@@ -10,15 +10,19 @@
 
 ## Builds and artifacts
 
-Keep each task's build and test output in one private scratch directory.
+Group scratch by project, then task. Use the repo name or `inbox` and a
+short task slug. Reuse the task folder on follow-ups. Give concurrent
+tasks distinct names. Create the `agents/` roots as needed with mode
+`0700`. Direct build output and the command's `TMPDIR` to the task folder.
 
-- Use `/var/tmp` for build trees, virtual environments and test fixtures
-  you can recreate but expect to reuse across sessions.
-- Use `/tmp` for bulky one-off builds, test runs, raw frames and logs.
+- `/tmp/agents/<project>/<task>/` for bulky one-off builds, tests, raw
+  frames and logs.
+- `/var/tmp/agents/<project>/<task>/` for build trees, virtual environments
+  and fixtures you can recreate but expect to reuse across sessions.
 - Reserve `~/artifacts/` for things I might open or want to keep
   (reports, research, demos, final renders, review pages) and original
-  or hard-to-reproduce data. Reuse one folder per task on follow-ups.
-  Copy over only the result and the files it needs.
+  or hard-to-reproduce data. Keep one folder per task with just the
+  result and the files it needs.
   Send me the URL (see MACHINE.md) in chat only, never in git or on
   GitHub. Static project links go in `~/artifacts/sites/`.
 - `~/assets/`: reusable assets (sounds, samples, 3D models, textures),
@@ -27,8 +31,8 @@ Keep each task's build and test output in one private scratch directory.
 - Nowhere else: not `~`, not `~/tmp`, not `~/public`, not the repo.
 
 Before handing off, check that the result works without scratch. Remove
-your disposable intermediates and failed attempts. Leave other agents'
-files and ongoing work alone.
+your failed attempts, disposable files and empty task folders. Leave
+other agents' files and ongoing work alone.
 
 ## HTML
 
